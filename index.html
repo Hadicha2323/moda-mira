@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5faff">
+<title>Moda-Mira — Retail Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#3b82f6;--blue2:#2563eb;--sky:#eaf4ff;--sky2:#d9ebff;--ink:#17243a;--muted:#8190a5;--line:#e7edf5;--bg:#f5f8fc;--white:#fff;--green:#16a477;--red:#e45c68;--amber:#e6a23c;--shadow:0 12px 34px rgba(35,75,125,.08);--radius:19px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}img{display:block;max-width:100%}
+.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:76px 1fr}
+.sidebar{grid-row:1/3;background:#fff;border-right:1px solid var(--line);padding:25px 17px 20px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;padding:0 9px 27px}.brand-mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#69b6ff,#2877e9);display:grid;place-items:center;color:white;font:800 18px Manrope;box-shadow:0 8px 18px #3989ed44}.brand-name{font:800 18px Manrope;letter-spacing:-.6px}.brand-sub{font-size:10px;letter-spacing:2px;color:#93a3b8;font-weight:800;margin-top:2px}
+.nav-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#a3afbf;padding:14px 12px 9px;text-transform:uppercase}
+.nav{display:grid;gap:5px}.nav-btn{width:100%;display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:13px;background:transparent;color:#718097;font-weight:700;font-size:13px;text-align:left;transition:.2s}.nav-btn:hover{background:#f4f8fd;color:var(--blue)}.nav-btn.active{background:linear-gradient(100deg,#eaf4ff,#f3f9ff);color:#2474df;box-shadow:inset 3px 0 #3988ec}.nav-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sidebar-bottom{margin-top:auto}.shift-mini{background:linear-gradient(145deg,#eff7ff,#f7fbff);border:1px solid #e0efff;border-radius:16px;padding:14px}.shift-mini-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800}.live-dot{width:7px;height:7px;border-radius:50%;background:#20bd86;display:inline-block;box-shadow:0 0 0 4px #20bd861c}.shift-mini p{font-size:11px;color:#8a9ab0;margin:8px 0 12px}.shift-mini button{width:100%;padding:10px;border-radius:10px;background:#fff;color:#2f7fe5;font-size:11px;font-weight:800;border:1px solid #d9eaff}
+.topbar{grid-column:2;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:15}.crumb{font:800 17px Manrope}.crumb small{display:block;font:500 11px 'DM Sans';color:#9aa7b8;margin-top:3px}.top-actions{display:flex;align-items:center;gap:12px}.date-pill{font-size:12px;color:#718097;background:#f6f9fd;border:1px solid var(--line);border-radius:11px;padding:10px 13px}.avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#d8ecff,#9acaff);display:grid;place-items:center;color:#246ac4;font-weight:800;font-size:12px}
+.main{grid-column:2;padding:27px 30px 40px;min-width:0}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:22px}.page-heading h1{font:800 24px Manrope;letter-spacing:-.8px;margin:0}.page-heading p{margin:6px 0 0;color:#91a0b3;font-size:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 15px;border-radius:12px;background:#fff;border:1px solid var(--line);color:#63738a;font-size:12px;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.btn.primary{background:linear-gradient(135deg,#4a9af5,#2877e8);border-color:transparent;color:#fff;box-shadow:0 7px 17px #3488ed30}.btn.soft{background:#edf6ff;color:#347ed5;border-color:#e0efff}.btn.danger{background:#fff1f2;color:#d84d5b;border-color:#ffe0e3}.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px 18px;box-shadow:0 5px 20px #345c8910;min-width:0}.stat-top{display:flex;align-items:center;justify-content:space-between;color:#8493a8;font-size:11px;font-weight:700}.stat-icon{width:34px;height:34px;border-radius:11px;background:#eef6ff;display:grid;place-items:center;color:#3b86e6}.stat-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}.stat-value{font:800 22px Manrope;letter-spacing:-.7px;margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat-foot{font-size:10px;color:#a0adbd;margin-top:5px}.stat-foot strong{color:#18a77a}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 22px #345c8909;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 13px}.panel-title{font:800 14px Manrope}.panel-sub{font-size:10px;color:#9aa7b8;margin-top:4px}.dash-grid{grid-template-columns:minmax(0,1.55fr) minmax(280px,.9fr)}.chart-wrap{padding:0 18px 18px;height:245px}.chart-wrap canvas{width:100%;height:100%}.pay-list{padding:3px 19px 19px;display:grid;gap:15px}.pay-row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px}.pay-symbol{width:32px;height:32px;border-radius:10px;background:#f0f7ff;display:grid;place-items:center;color:#4289e5;font-size:10px;font-weight:900}.pay-name{font-size:11px;font-weight:700}.pay-track{height:5px;border-radius:10px;background:#f0f3f7;margin-top:6px;overflow:hidden}.pay-track i{height:100%;display:block;background:linear-gradient(90deg,#82c4ff,#347fe4);border-radius:10px}.pay-amount{font-size:11px;font-weight:800}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#9aa7b8;font-weight:800;padding:12px 17px;background:#fbfcfe;border-top:1px solid #f1f4f8;border-bottom:1px solid #f1f4f8}td{padding:14px 17px;border-bottom:1px solid #f1f4f8;font-size:12px;color:#52637a}tr:last-child td{border-bottom:0}.td-main{font-weight:800;color:#27364c}.muted{color:#9aa7b8}.tag{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:8px;background:#eff7ff;color:#3983d9;font-size:10px;font-weight:800}.tag.green{background:#eaf9f3;color:#13966d}.tag.red{background:#fff0f1;color:#d95662}.tag.amber{background:#fff7e9;color:#c58a2c}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}.search{position:relative;flex:1;min-width:190px}.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;stroke:#9aa9bb;fill:none;stroke-width:2}.search input{width:100%;padding:11px 13px 11px 39px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none;font-size:12px}.search input:focus,input:focus,select:focus,textarea:focus{border-color:#8bbcf4;box-shadow:0 0 0 3px #e8f3ff}
+.products-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.product-card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.22s;cursor:pointer;position:relative}.product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d7eaff}.product-photo{height:205px;background:#edf3f9;position:relative;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.product-card:hover .product-photo img{transform:scale(1.045)}.stock-chip{position:absolute;top:10px;left:10px;padding:5px 8px;border-radius:7px;background:#ffffffeb;color:#5b6e85;font-size:9px;font-weight:800;backdrop-filter:blur(8px)}.product-info{padding:12px 13px 14px}.product-category{font-size:9px;color:#94a4b8;text-transform:uppercase;letter-spacing:1px;font-weight:800}.product-name{font-size:12px;font-weight:800;margin:5px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.product-price{font:800 14px Manrope;color:#2878df}.add-circle{width:29px;height:29px;border-radius:9px;background:#edf6ff;color:#3484e5;display:grid;place-items:center;font-size:20px;line-height:1}
+.cart-panel{position:sticky;top:94px;overflow:hidden}.cart-head{padding:17px 18px;border-bottom:1px solid #eef2f7;display:flex;justify-content:space-between;align-items:center}.cart-head strong{font:800 14px Manrope}.cart-count{background:#eaf4ff;color:#2d7de1;border-radius:8px;padding:5px 8px;font-size:10px;font-weight:900}.cart-items{padding:10px 15px;max-height:280px;overflow:auto;min-height:100px}.cart-empty{height:125px;display:grid;place-items:center;text-align:center;color:#a2afbf;font-size:11px}.cart-line{display:grid;grid-template-columns:48px 1fr auto;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid #f1f4f8}.cart-line img{width:48px;height:53px;border-radius:9px;object-fit:cover;background:#edf3f9}.cart-line-name{font-size:11px;font-weight:800}.cart-line-price{font-size:10px;color:#8d9caf;margin-top:4px}.qty{display:flex;align-items:center;gap:7px;margin-top:6px}.qty button{width:21px;height:21px;border-radius:6px;background:#eff6ff;color:#347edb;font-weight:900}.qty span{font-size:10px;font-weight:800}.remove{background:transparent;color:#b4bfcc;font-size:17px;padding:3px}.cart-summary{padding:14px 17px;border-top:1px solid #eef2f7}.sum-row{display:flex;justify-content:space-between;color:#8593a7;font-size:11px;margin:7px 0}.sum-row.total{font-size:15px;color:#26374f;font-weight:900;padding-top:10px;border-top:1px dashed #e6edf5;margin-top:12px}.payment-title{font-size:10px;font-weight:900;color:#91a0b3;letter-spacing:1px;margin:15px 0 9px;text-transform:uppercase}.payment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.pay-choice{border:1px solid #e8eef6;border-radius:10px;background:#fff;padding:9px 8px;text-align:center;color:#78889d;font-size:10px;font-weight:800}.pay-choice.selected{border-color:#78b5f5;background:#edf6ff;color:#2779dd;box-shadow:inset 0 0 0 1px #78b5f5}.pay-choice:last-child{grid-column:span 2}.checkout{width:100%;margin-top:13px;padding:14px;border-radius:12px;background:linear-gradient(120deg,#4c9df6,#2877e7);color:#fff;font-weight:900;font-size:12px;box-shadow:0 8px 17px #3989ed30}.checkout:disabled{opacity:.45;cursor:not-allowed}
+.empty{padding:40px 15px;text-align:center;color:#9aa8b9;font-size:12px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#8291a5;font-weight:800}.field input,.field select,.field textarea{width:100%;border:1px solid #e5ebf3;border-radius:10px;padding:11px 12px;background:#fff;color:#314157;outline:none;font-size:12px}.field textarea{min-height:75px;resize:vertical}.modal-backdrop{position:fixed;inset:0;background:#15253b66;backdrop-filter:blur(5px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);background:#fff;border-radius:20px;box-shadow:0 25px 80px #13294435;overflow:hidden;animation:pop .2s ease}.modal.wide{width:min(700px,100%)}@keyframes pop{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:none}}.modal-head{padding:19px 22px;border-bottom:1px solid #edf1f6;display:flex;justify-content:space-between;align-items:center}.modal-head h3{font:800 16px Manrope;margin:0}.modal-close{background:#f2f6fa;width:30px;height:30px;border-radius:9px;color:#7c8ca1;font-size:19px}.modal-body{padding:20px 22px}.modal-foot{padding:14px 22px;border-top:1px solid #edf1f6;display:flex;justify-content:flex-end;gap:8px}.toast{position:fixed;right:25px;bottom:25px;z-index:200;background:#172b45;color:#fff;padding:13px 17px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;font-weight:700;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:none}
+.debt-cards{grid-template-columns:repeat(3,1fr);margin-bottom:17px}.debt-card{padding:16px 18px}.debt-card strong{display:block;font:800 19px Manrope;margin-top:9px}.debt-card span{font-size:10px;color:#94a3b8;font-weight:700}
+.report-grid{grid-template-columns:1fr 1fr}.report-box{padding:18px}.report-box h3{font:800 14px Manrope;margin:0 0 14px}.ring{width:155px;height:155px;border-radius:50%;margin:8px auto 15px;display:grid;place-items:center;background:conic-gradient(#438fe9 0 45%,#6dc8b0 45% 70%,#f1c36d 70% 87%,#b9c8da 87% 100%);position:relative}.ring:after{content:"";position:absolute;inset:17px;background:#fff;border-radius:50%}.ring div{position:relative;z-index:1;text-align:center;font:800 17px Manrope}.ring small{display:block;font:600 9px 'DM Sans';color:#9aa7b8;margin-top:3px}
+.shift-banner{padding:23px;background:linear-gradient(120deg,#e9f4ff,#f8fbff);border:1px solid #dceeff;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.shift-banner h2{font:800 18px Manrope;margin:0 0 6px}.shift-banner p{font-size:11px;color:#8192a8;margin:0}.shift-indicator{display:flex;align-items:center;gap:7px;color:#16a477;font-size:11px;font-weight:900}
+.mobile-nav{display:none}
+@media(max-width:1250px){.products-layout{grid-template-columns:minmax(0,1fr) 330px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:64px 1fr}.sidebar{display:none}.topbar{grid-column:1;padding:0 17px}.main{grid-column:1;padding:20px 16px 100px}.products-layout{grid-template-columns:1fr}.cart-panel{position:relative;top:auto}.cart-items{max-height:230px}.dash-grid{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;z-index:40;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}.mobile-nav button{background:none;color:#8b9aaf;font-size:9px;font-weight:800;display:grid;justify-items:center;gap:4px}.mobile-nav button.active{color:#2d7fe4}.mobile-nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}.page-heading h1{font-size:21px}}
+@media(max-width:560px){.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:18px}.stat-top{font-size:10px}.stat-icon{width:29px;height:29px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-photo{height:160px}.product-info{padding:10px}.product-name{font-size:11px}.product-price{font-size:12px}.page-heading{align-items:flex-start}.page-heading .btn{padding:9px 10px;font-size:10px}.topbar{height:64px}.date-pill{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.debt-cards{grid-template-columns:1fr}.report-grid{grid-template-columns:1fr}.shift-banner{align-items:flex-start;flex-direction:column}.chart-wrap{height:200px}}
+
+/* Moda-Mira: sensor monoblok va telefon uchun moslashuv */
+html { -webkit-text-size-adjust: 100%; }
+body { overscroll-behavior-y: contain; }
+button, .product-card, .nav-btn, .pay-choice, .qty button, .remove {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button, input, select, textarea { min-height: 42px; }
+.product-card { user-select: none; }
+.product-card:active { transform: scale(.985); }
+.qty button, .remove, .add-circle { min-width: 38px; min-height: 38px; }
+.pay-choice { min-height: 48px; font-size: 12px; }
+.checkout { min-height: 54px; font-size: 13px; }
+.nav-btn { min-height: 47px; }
+.field input, .field select, .field textarea, .search input {
+  min-height: 46px;
+  font-size: 16px; /* sensor ekranlarda zoom bo‘lishining oldini oladi */
+}
+.modal-backdrop { overflow-y: auto; }
+
+/* Katta sensor monoblok / POS ekranlari */
+@media (min-width: 1400px) {
+  .main { padding: 32px 36px 48px; }
+  .topbar { padding: 0 36px; }
+  .products-layout { grid-template-columns: minmax(0, 1fr) 390px; gap: 22px; }
+  .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .product-photo { height: clamp(210px, 18vw, 290px); }
+  .product-info { padding: 15px 16px 17px; }
+  .product-name { font-size: 14px; }
+  .product-price { font-size: 16px; }
+  .add-circle { width: 38px; height: 38px; font-size: 24px; }
+  .cart-panel { top: 92px; }
+  .cart-items { max-height: min(36vh, 430px); }
+  .pay-choice { min-height: 54px; font-size: 13px; }
+  .checkout { min-height: 60px; font-size: 14px; }
+  .nav-btn { min-height: 52px; font-size: 14px; }
+}
+
+/* Sensor monoblokning o‘rta o‘lchamli ekranlari */
+@media (min-width: 901px) and (max-width: 1399px) {
+  .app { grid-template-columns: 220px minmax(0, 1fr); }
+  .sidebar { padding: 20px 13px; }
+  .main { padding: 22px 20px 35px; }
+  .products-layout { grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+  .product-photo { height: clamp(175px, 19vw, 235px); }
+}
+
+/* Telefon: bir ustunli, yirik va qulay boshqaruv */
+@media (max-width: 700px) {
+  .app { grid-template-rows: 60px minmax(0, 1fr); }
+  .topbar { height: 60px; padding: 0 12px; }
+  .crumb { font-size: 15px; }
+  .main { padding: 16px 12px calc(100px + env(safe-area-inset-bottom)); }
+  .page-heading { margin-bottom: 16px; gap: 10px; }
+  .page-heading h1 { font-size: 20px; }
+  .page-heading p { font-size: 11px; }
+  .page-heading .btn { min-height: 42px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { min-height: 112px; }
+  .products-layout { grid-template-columns: minmax(0, 1fr); }
+  .toolbar { gap: 8px; }
+  .toolbar .search { flex-basis: 100%; }
+  .toolbar select { width: 100%; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .product-photo { height: clamp(135px, 42vw, 205px); }
+  .product-info { padding: 10px; }
+  .product-name { white-space: normal; min-height: 30px; line-height: 1.35; }
+  .cart-panel { position: relative; top: auto; }
+  .cart-items { max-height: 260px; }
+  .cart-summary { padding: 14px; }
+  .payment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pay-choice { min-height: 48px; }
+  .mobile-nav { padding: 7px 3px calc(7px + env(safe-area-inset-bottom)); }
+  .mobile-nav button { flex: 1; min-height: 52px; font-size: 9px; }
+  .mobile-nav svg { width: 21px; height: 21px; }
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .modal-backdrop { align-items: flex-end; padding: 8px; }
+  .modal { max-height: calc(100dvh - 16px); overflow-y: auto; border-radius: 20px 20px 14px 14px; }
+  .modal-body { padding: 16px; }
+  .modal-head, .modal-foot { padding-left: 16px; padding-right: 16px; }
+  .toast { left: 12px; right: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); text-align: center; }
+}
+
+/* Juda tor telefonlar */
+@media (max-width: 380px) {
+  .main { padding-left: 9px; padding-right: 9px; }
+  .product-grid { gap: 8px; }
+  .product-photo { height: 130px; }
+  .stat-value { font-size: 16px; }
+  .mobile-nav button { font-size: 8px; }
+}
+
+/* Sensor ekranlarda bosish maydonlari va hover o‘rniga faol holat */
+@media (hover: none), (pointer: coarse) {
+  .product-card:hover { transform: none; box-shadow: none; }
+  .product-card:active { border-color: #8bbcf4; background: #f8fbff; }
+  .btn:hover { transform: none; box-shadow: none; }
+  input, select, textarea { font-size: 16px !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">MM</div><div><div class="brand-name">Moda-Mira</div><div class="brand-sub">RETAIL STUDIO</div></div></div>
+  <div class="nav-label">Boshqaruv</div>
+  <nav class="nav" id="sideNav">
+    <button class="nav-btn active" data-page="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Dashboard</button>
+    <button class="nav-btn" data-page="sales"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 002 1.6h8.9a2 2 0 002-1.6L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Savdo va kassa</button>
+    <button class="nav-btn" data-page="products"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></svg>Mahsulotlar</button>
+    <button class="nav-btn" data-page="debtors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M17 8h5m-2.5-2.5v5"/></svg>Qarzdorlar</button>
+    <button class="nav-btn" data-page="expenses"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8m-8 4h5"/></svg>Xarajatlar</button>
+    <button class="nav-btn" data-page="cash"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="12" cy="12" r="3"/><path d="M6 9h.01M18 15h.01"/></svg>Kassa</button>
+    <div class="nav-label">Tahlil</div>
+    <button class="nav-btn" data-page="reports"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17"/><path d="M8 15l4-4 3 2 5-7"/></svg>Hisobotlar</button>
+    <button class="nav-btn" data-page="shifts"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Smena</button>
+    <button class="nav-btn" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.1h-2.6v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H6.4v-2.6h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.1H15v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.1v2.6h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Sozlamalar</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="shift-mini"><div class="shift-mini-top"><span>Smena holati</span><span class="live-dot" id="sideDot"></span></div><p id="sideShiftText">Smena ochiq</p><button onclick="go('shifts')">Smenani boshqarish →</button></div></div>
+</aside>
+<header class="topbar"><div class="crumb" id="crumb">Dashboard<small>Do‘koningizning bugungi holati</small></div><div class="top-actions"><div class="date-pill" id="todayLabel"></div><div class="avatar">MM</div></div></header>
+<main class="main">
+<section class="page active" id="page-dashboard">
+  <div class="page-heading"><div><h1>Assalomu alaykum </h1><p>Moda-Mira do‘konining bugungi savdo ko‘rsatkichlari.</p></div><button class="btn primary" onclick="go('sales')">＋ Yangi savdo</button></div>
+  <div class="grid stats">
+    <div class="stat"><div class="stat-top">Bugungi savdo <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M4 18V6m0 12h16M7 14l4-4 3 3 5-7"/></svg></span></div><div class="stat-value" id="dSales">0 so‘m</div><div class="stat-foot"><strong id="dOrders">0 ta chek</strong> · joriy smena</div></div>
+    <div class="stat"><div class="stat-top">Naqd tushum <span class="stat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/></svg></span></div><div class="stat-value" id="dCash">0 so‘m</div><div class="stat-foot">Naqd to‘lovlar</div></div>
+    <div class="stat"><div class="stat-top">Karta va Click <span class="stat-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span></div><div class="stat-value" id="dCard">0 so‘m</div><div class="stat-foot">Uzcard · Humo · Click</div></div>
+    <div class="stat"><div class="stat-top">Nasiya savdo <span class="stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="stat-value" id="dCredit">0 so‘m</div><div class="stat-foot">Joriy smenadagi nasiya</div></div>
+  </div>
+  <div class="grid dash-grid">
+    <div class="panel"><div class="panel-head"><div><div class="panel-title">Savdo dinamikasi</div><div class="panel-sub">Joriy smena bo‘yicha soatlik tushum</div></div><span class="tag">BUGUN</span></div><div class="chart-wrap"><canvas id="salesChart"></canvas></div></div>
+    <div class="panel"><div class="panel-head"><div><div class="panel-title">To‘lov turlari</div><div class="panel-sub">Joriy smena tushumlari</div></div></div><div class="pay-list" id="payBreakdown"></div></div>
+  </div>
+  <div class="panel" style="margin-top:17px"><div class="panel-head"><div><div class="panel-title">So‘nggi savdolar</div><div class="panel-sub">Oxirgi rasmiylashtirilgan cheklar</div></div><button class="btn soft" onclick="go('reports')">Barchasi →</button></div><div class="table-wrap"><table><thead><tr><th>Chek</th><th>Sana / vaqt</th><th>Mahsulotlar</th><th>To‘lov</th><th>Jami</th></tr></thead><tbody id="recentSales"></tbody></table></div></div>
+</section>
+<section class="page" id="page-sales">
+  <div class="page-heading"><div><h1>Savdo va kassa</h1><p>Mahsulotni tanlang, savatga qo‘shing va savdoni yakunlang.</p></div><span class="tag green" id="salesShiftTag">● Smena ochiq</span></div>
+  <div class="products-layout">
+    <div><div class="toolbar"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="saleSearch" placeholder="Mahsulot nomi yoki kodi..." oninput="renderSaleProducts()"></div><select class="btn" id="saleCategory" onchange="renderSaleProducts()"><option value="">Barcha kategoriyalar</option></select></div><div class="product-grid" id="saleProducts"></div></div>
+    <aside class="panel cart-panel"><div class="cart-summary"><div class="sum-row"><span>Mahsulotlar</span><b id="cartSubtotal">0 so‘m</b></div><div class="sum-row"><span>Chegirma</span><b id="cartDiscountLabel">0 so‘m</b></div><div class="sum-row total"><span>Jami to‘lov</span><b id="cartTotal">0 so‘m</b></div><div class="field" style="margin-top:12px"><label>Chegirma (%) · foizda</label><input type="number" min="0" id="discountInput" value="0" oninput="renderCart()"></div><div class="payment-title">To‘lov usulini tanlang</div><div class="payment-grid" id="paymentChoices"><button class="pay-choice selected" data-pay="Naqd" onclick="choosePay('Naqd')">Naqd</button><button class="pay-choice" data-pay="Uzcard" onclick="choosePay('Uzcard')">Uzcard</button><button class="pay-choice" data-pay="Humo" onclick="choosePay('Humo')">Humo</button><button class="pay-choice" data-pay="Click" onclick="choosePay('Click')">Click</button><button class="pay-choice" data-pay="Nasiya" onclick="choosePay('Nasiya')">Nasiya</button></div><div id="creditFields" style="display:none;margin-top:10px"><div class="field"><label>Mijoz / qarzdor</label><input id="creditName" placeholder="Mijoz ismi va familiyasi"></div><div class="field" style="margin-top:8px"><label>Telefon raqami</label><input id="creditPhone" placeholder="+998 __ ___ __ __"></div></div><button class="checkout" id="checkoutBtn" onclick="checkout()" disabled>SAVDONI YAKUNLASH</button></div><div class="cart-head"><strong>Joriy savat</strong><span class="cart-count" id="cartCount">0 dona</span></div><div class="cart-items" id="cartItems"><div class="cart-empty">Savat hozircha bo‘sh.<br>Mahsulot tanlang.</div></div></aside>
+  </div>
+</section>
+<section class="page" id="page-products">
+  <div class="page-heading"><div><h1>Mahsulotlar ombori</h1><p>Kiyimlar, o‘lchamlar, ranglar, narx va qoldiq nazorati.</p></div><button class="btn primary" onclick="openProductModal()">＋ Mahsulot qo‘shish</button></div>
+  <div class="toolbar"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="productSearch" placeholder="Mahsulot qidirish..." oninput="renderProducts()"></div><select class="btn" id="productFilter" onchange="renderProducts()"><option value="">Barcha kategoriyalar</option></select><select class="btn" id="stockFilter" onchange="renderProducts()"><option value="">Barcha qoldiq</option><option value="low">Kam qolgan</option><option value="out">Tugagan</option></select></div>
+  <div class="grid stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><div class="stat-top">Jami mahsulotlar</div><div class="stat-value" id="pCount">0</div><div class="stat-foot">Nomenklatura</div></div><div class="stat"><div class="stat-top">Ombordagi dona</div><div class="stat-value" id="pStock">0</div><div class="stat-foot">Barcha o‘lchamlar</div></div><div class="stat"><div class="stat-top">Kam qolgan</div><div class="stat-value" id="pLow">0</div><div class="stat-foot">5 donadan kam</div></div></div>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>Mahsulot</th><th>Kategoriya</th><th>Kod</th><th>O‘lcham / rang</th><th>Sotuv narxi</th><th>Qoldiq</th><th>Amallar</th></tr></thead><tbody id="productsTable"></tbody></table></div></div>
+</section>
+<section class="page" id="page-debtors">
+  <div class="page-heading"><div><h1>Qarzdorlar</h1><p>Nasiya savdolar va bo‘lib to‘langan summalar nazorati.</p></div><button class="btn primary" onclick="openDebtorModal()">＋ Qarzdor qo‘shish</button></div>
+  <div class="grid debt-cards"><div class="panel debt-card"><span>Jami qarzdorlik (UZS)</span><strong id="debtUZS">0 so‘m</strong></div><div class="panel debt-card"><span>Jami qarzdorlik (USD)</span><strong id="debtUSD">$0.00</strong></div><div class="panel debt-card"><span>Qarzdorlar soni</span><strong id="debtCount">0 ta</strong></div></div>
+  <div class="toolbar"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="debtorSearch" placeholder="Ism yoki telefon..." oninput="renderDebtors()"></div></div>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>Mijoz</th><th>Telefon</th><th>Qarz valyutasi</th><th>Jami qarz</th><th>To‘langan</th><th>Qoldiq</th><th>Amallar</th></tr></thead><tbody id="debtorsTable"></tbody></table></div></div>
+</section>
+<section class="page" id="page-expenses">
+  <div class="page-heading"><div><h1>Xarajatlar</h1><p>Do‘kon xarajatlarini qayd eting va nazorat qiling.</p></div><button class="btn primary" onclick="openExpenseModal()">＋ Xarajat qo‘shish</button></div>
+  <div class="grid stats" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><div class="stat-top">Bugungi xarajat</div><div class="stat-value" id="todayExpense">0 so‘m</div><div class="stat-foot">Joriy sana</div></div><div class="stat"><div class="stat-top">Jami xarajatlar</div><div class="stat-value" id="allExpense">0 so‘m</div><div class="stat-foot">Barcha tarix</div></div></div>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>Sana</th><th>Xarajat turi</th><th>Izoh</th><th>To‘lov turi</th><th>Summa</th><th></th></tr></thead><tbody id="expensesTable"></tbody></table></div></div>
+</section>
+<section class="page" id="page-cash">
+  <div class="page-heading"><div><h1>Kassa</h1><p>To‘lov kanallari, kirim va chiqimlar balansi.</p></div><button class="btn primary" onclick="openCashModal()">＋ Kassa amaliyoti</button></div>
+  <div class="grid stats"><div class="stat"><div class="stat-top">Naqd kassa</div><div class="stat-value" id="cashNaqd">0 so‘m</div><div class="stat-foot">Jami kirim − chiqim</div></div><div class="stat"><div class="stat-top">Uzcard</div><div class="stat-value" id="cashUzcard">0 so‘m</div><div class="stat-foot">Karta tushumi</div></div><div class="stat"><div class="stat-top">Humo</div><div class="stat-value" id="cashHumo">0 so‘m</div><div class="stat-foot">Karta tushumi</div></div><div class="stat"><div class="stat-top">Click</div><div class="stat-value" id="cashClick">0 so‘m</div><div class="stat-foot">Elektron tushum</div></div></div>
+  <div class="panel mm-cash-return" style="margin-bottom:16px"><div class="panel-head"><div><div class="panel-title">Sotilgan mahsulotni qaytarish</div><div class="panel-sub">Chekni tanlang va qaytariladigan mahsulotni belgilang</div></div></div><div class="table-wrap"><table><thead><tr><th>Sana / vaqt</th><th>Chek №</th><th>Mijoz</th><th>Mahsulotlar</th><th>Qolgan summa</th><th>Amal</th></tr></thead><tbody id="mmCashReturns"><tr><td colspan="6" class="empty">Savdolar yuklanmoqda</td></tr></tbody></table></div></div>
+  <div class="panel"><div class="panel-head"><div class="panel-title">Kassa harakatlari</div></div><div class="table-wrap"><table><thead><tr><th>Sana / vaqt</th><th>Amaliyot</th><th>Izoh</th><th>To‘lov kanali</th><th>Summa</th></tr></thead><tbody id="cashTable"></tbody></table></div></div>
+</section>
+<section class="page" id="page-reports">
+  <div class="page-heading"><div><h1>Hisobotlar</h1><p>Savdo tarixi va to‘lovlar bo‘yicha umumiy tahlil.</p></div><button class="btn soft" onclick="exportCSV()">↓ Excel / CSV yuklash</button></div>
+  <div class="grid stats"><div class="stat"><div class="stat-top">Jami savdo</div><div class="stat-value" id="rSales">0 so‘m</div><div class="stat-foot">Tarixdagi barcha chek</div></div><div class="stat"><div class="stat-top">Cheklar soni</div><div class="stat-value" id="rOrders">0</div><div class="stat-foot">Yakunlangan savdolar</div></div><div class="stat"><div class="stat-top">O‘rtacha chek</div><div class="stat-value" id="rAverage">0 so‘m</div><div class="stat-foot">Bir savdoga</div></div><div class="stat"><div class="stat-top">Nasiya qoldig‘i</div><div class="stat-value" id="rDebt">0 so‘m</div><div class="stat-foot">UZS qarzdorlik</div></div></div>
+  <div class="grid report-grid"><div class="panel report-box"><h3>To‘lovlar ulushi</h3><div class="ring"><div id="ringTotal">0 so‘m<small>Jami savdo</small></div></div><div id="reportPayLegend"></div></div><div class="panel report-box"><h3>Top mahsulotlar</h3><div id="topProducts"></div></div></div>
+  <div class="panel" style="margin-top:17px"><div class="panel-head"><div class="panel-title">Savdolar tarixi</div><div class="toolbar" style="margin:0"><input type="date" class="btn" id="reportDate" onchange="renderReports()"></div></div><div class="table-wrap"><table><thead><tr><th>Chek №</th><th>Sana / vaqt</th><th>Mijoz</th><th>Mahsulotlar</th><th>To‘lov turi</th><th>Summa</th><th>Amal</th></tr></thead><tbody id="salesHistory"></tbody></table></div></div>
+</section>
+<section class="page" id="page-shifts">
+  <div class="page-heading"><div><h1>Smena boshqaruvi</h1><p>Smenani ochish, yopish va yakuniy hisobotlarni ko‘rish.</p></div></div>
+  <div class="shift-banner"><div><h2 id="shiftTitle">Smena ochiq</h2><p id="shiftDescription">Joriy smena savdolari va tushumlari hisoblanmoqda.</p></div><div class="shift-indicator"><span class="live-dot"></span><span id="shiftStatusText">FAOL</span></div></div>
+  <div class="grid stats"><div class="stat"><div class="stat-top">Smena savdosi</div><div class="stat-value" id="shiftSales">0 so‘m</div><div class="stat-foot">Joriy smena</div></div><div class="stat"><div class="stat-top">Cheklar</div><div class="stat-value" id="shiftOrders">0</div><div class="stat-foot">Smena ichida</div></div><div class="stat"><div class="stat-top">Naqd</div><div class="stat-value" id="shiftCash">0 so‘m</div><div class="stat-foot">Naqd tushum</div></div><div class="stat"><div class="stat-top">Nasiya</div><div class="stat-value" id="shiftCredit">0 so‘m</div><div class="stat-foot">Nasiya savdosi</div></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px"><button class="btn primary" id="shiftToggle" onclick="toggleShift()">Smenani yopish</button><button class="btn" onclick="printShift()">Smena hisobotini chop etish</button></div>
+  <div class="panel"><div class="panel-head"><div><div class="panel-title">Yopilgan smenalar tarixi</div><div class="panel-sub">Har bir smena bo‘yicha saqlangan hisobot</div></div></div><div class="table-wrap"><table><thead><tr><th>Smena</th><th>Ochilgan vaqt</th><th>Yopilgan vaqt</th><th>Cheklar</th><th>Savdo jami</th><th>Holat</th></tr></thead><tbody id="shiftHistory"></tbody></table></div></div>
+</section>
+<section class="page" id="page-settings">
+  <div class="page-heading"><div><h1>Sozlamalar</h1><p>Do‘kon ma’lumotlari va ma’lumotlarni boshqarish.</p></div></div>
+  <div class="panel" style="padding:22px;max-width:720px"><div class="form-grid">
+    <div class="field"><label>Do‘kon nomi</label><input id="settingStore" value="Moda-Mira"></div><div class="field"><label>Kassir ismi</label><input id="settingCashier" placeholder="Kassir"></div>
+    <div class="field"><label>Telefon</label><input id="settingPhone" placeholder="+998"></div><div class="field"><label>Valyuta</label><select id="settingCurrency"><option value="UZS">So‘m (UZS)</option></select></div>
+    <div class="field full"><label>Ma’lumotlar haqida</label><div style="font-size:12px;line-height:1.7;color:#8291a5;background:#f6faff;padding:13px;border-radius:11px">Moda-Mira ma’lumotlari ushbu brauzer qurilmasidagi xotirada saqlanadi. Brauzer ma’lumotlarini tozalashdan oldin CSV hisobotni eksport qilib oling. Boshqa qurilmalar bilan avtomatik sinxronlash yoqilmagan.</div></div>
+  </div><div style="display:flex;gap:9px;margin-top:18px;flex-wrap:wrap"><button class="btn primary" onclick="saveSettings()">Sozlamalarni saqlash</button><button class="btn" onclick="backupData()">Zaxira nusxasini yuklash</button><label class="btn" for="restoreFile">Zaxiradan tiklash</label><input id="restoreFile" type="file" accept="application/json" style="display:none" onchange="restoreData(event)"></div></div>
+</section>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav">
+<button class="active" data-page="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Dashboard</button>
+<button data-page="sales"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 12h12l3-8H6"/></svg>Savdo</button>
+<button data-page="products"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4zM4 7v10l8 4 8-4V7"/></svg>Tovar</button>
+<button data-page="debtors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0"/></svg>Qarz</button>
+<button data-page="cash"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="12" cy="12" r="3"/></svg>Kassa</button>
+</nav>
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"><div class="modal-head"><h3 id="modalTitle">Yangi yozuv</h3><button class="modal-close" onclick="closeModal()">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot" id="modalFoot"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='modamira_retail_v1';
+const photo=(id)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=85`;
+const seedProducts=[
+{id:'p1',name:'Classic Oversize T-shirt',category:'Futbolka',code:'MM-001',size:'S / M / L',color:'Oq',price:149000,cost:85000,stock:18,image:photo('photo-1521572163474-6864f9cf17ab')},
+{id:'p2',name:'Premium Denim Jacket',category:'Kurtka',code:'MM-002',size:'M / L / XL',color:'Ko‘k',price:389000,cost:240000,stock:9,image:photo('photo-1543076447-215ad9ba6923')},
+{id:'p3',name:'Minimal Summer Dress',category:'Ko‘ylak',code:'MM-003',size:'S / M / L',color:'Bej',price:329000,cost:195000,stock:12,image:photo('photo-1595777457583-95e059d581b8')},
+{id:'p4',name:'Urban Straight Jeans',category:'Shim',code:'MM-004',size:'28 / 30 / 32',color:'Moviy',price:279000,cost:165000,stock:14,image:photo('photo-1542272604-787c3835535d')},
+{id:'p5',name:'Soft Knit Sweater',category:'Sviter',code:'MM-005',size:'S / M / L',color:'Kulrang',price:249000,cost:145000,stock:4,image:photo('photo-1576566588028-4147f3842f27')},
+{id:'p6',name:'Everyday Sneakers',category:'Oyoq kiyim',code:'MM-006',size:'38–42',color:'Oq',price:429000,cost:275000,stock:7,image:photo('photo-1542291026-7eec264c27ff')}
+];
+let db=loadDB(),cart=[],selectedPay='Naqd',activePage='dashboard';
+function loadDB(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d)return {...defaults(),...d}}catch(e){}return defaults()}
+function defaults(){return {products:seedProducts,sales:[],debtors:[],expenses:[],cashOps:[],shifts:[],shift:{open:true,openedAt:new Date().toISOString(),number:1},settings:{store:'Moda-Mira',cashier:'',phone:''}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+function uid(){return 'MM-'+Date.now().toString().slice(-8)+'-'+Math.floor(Math.random()*90+10)}
+function money(n){return new Intl.NumberFormat('uz-UZ',{maximumFractionDigits:0}).format(Number(n)||0)+' so‘m'}
+function usd(n){return '$'+Number(n||0).toFixed(2)}
+function dateTime(v){return new Date(v).toLocaleString('uz-UZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function today(){return new Date().toISOString().slice(0,10)}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
+function navIcons(){document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)))}
+function go(page){activePage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:['Dashboard','Do‘koningizning bugungi holati'],sales:['Savdo va kassa','Mahsulot tanlash va savdoni rasmiylashtirish'],products:['Mahsulotlar','Ombor va mahsulotlar nazorati'],debtors:['Qarzdorlar','Nasiya va to‘lovlar nazorati'],expenses:['Xarajatlar','Do‘kon chiqimlari'],cash:['Kassa','Kassa harakatlari va qoldiqlar'],reports:['Hisobotlar','Savdo tahlili va tarix'],shifts:['Smena','Smena ochish va yopish'],settings:['Sozlamalar','Do‘kon sozlamalari']};document.getElementById('crumb').innerHTML=names[page][0]+'<small>'+names[page][1]+'</small>';renderAll();window.scrollTo({top:0,behavior:'smooth'})}
+function shiftSales(){return db.sales.filter(s=>s.shiftNo===db.shift.number)}
+function sum(arr,fn){return arr.reduce((a,x)=>a+fn(x),0)}
+function renderAll(){renderDashboard();renderSaleProducts();renderCart();renderProducts();renderDebtors();renderExpenses();renderCash();renderReports();renderShifts();renderCategories();document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('uz-UZ',{weekday:'short',day:'numeric',month:'long',year:'numeric'});document.getElementById('sideShiftText').textContent=db.shift.open?'Smena ochiq · №'+db.shift.number:'Smena yopiq';document.getElementById('sideDot').style.background=db.shift.open?'#20bd86':'#e5a13e';}
+function renderDashboard(){const ss=shiftSales(),total=sum(ss,s=>s.total),by=p=>sum(ss.filter(s=>s.payment===p),s=>s.total);document.getElementById('dSales').textContent=money(total);document.getElementById('dOrders').textContent=ss.length+' ta chek';document.getElementById('dCash').textContent=money(by('Naqd'));document.getElementById('dCard').textContent=money(by('Uzcard')+by('Humo')+by('Click'));document.getElementById('dCredit').textContent=money(by('Nasiya'));const pays=['Naqd','Uzcard','Humo','Click','Nasiya'];document.getElementById('payBreakdown').innerHTML=pays.map((p,i)=>{let v=by(p),pct=total?v/total*100:0;return `<div class="pay-row"><div class="pay-symbol">${['₮','U','H','C','N'][i]}</div><div><div class="pay-name">${p}</div><div class="pay-track"><i style="width:${pct}%"></i></div></div><div class="pay-amount">${money(v)}</div></div>`}).join('');document.getElementById('recentSales').innerHTML=db.sales.slice().reverse().slice(0,6).map(s=>`<tr><td class="td-main">${s.id}</td><td>${dateTime(s.date)}</td><td>${s.items.length} ta mahsulot</td><td><span class="tag">${s.payment}</span></td><td class="td-main">${money(s.total)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Hozircha savdolar yo‘q</td></tr>';drawChart(ss)}
+function drawChart(ss){const c=document.getElementById('salesChart');if(!c)return;const ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);const vals=Array(12).fill(0);ss.forEach(s=>{let hr=new Date(s.date).getHours();let ix=Math.max(0,Math.min(11,Math.floor(hr/2)));vals[ix]+=s.total});const max=Math.max(...vals,100000),left=8,bottom=h-24,top=12,chartH=bottom-top,chartW=w-20;ctx.font='10px DM Sans';ctx.fillStyle='#a1adbd';ctx.strokeStyle='#edf1f6';for(let j=0;j<4;j++){let y=top+j*chartH/3;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-5,y);ctx.stroke()}let pts=[];vals.forEach((v,i)=>{let x=left+i*chartW/11,y=bottom-(v/max)*chartH;pts.push([x,y])});let grad=ctx.createLinearGradient(0,top,0,bottom);grad.addColorStop(0,'rgba(62,145,239,.24)');grad.addColorStop(1,'rgba(62,145,239,0)');ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.lineTo(pts[pts.length-1][0],bottom);ctx.lineTo(pts[0][0],bottom);ctx.closePath();ctx.fillStyle=grad;ctx.fill();ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.strokeStyle='#438fe9';ctx.lineWidth=2.5;ctx.stroke();pts.forEach(([x,y],i)=>{ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#438fe9';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#9aa8b8';ctx.font='9px DM Sans';if(i%2===0)ctx.fillText(String(i*2).padStart(2,'0')+':00',x-12,h-6)})}
+function renderCategories(){let cats=[...new Set(db.products.map(p=>p.category).filter(Boolean))];['saleCategory','productFilter'].forEach(id=>{let el=document.getElementById(id),v=el.value;el.innerHTML='<option value="">Barcha kategoriyalar</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');el.value=v})}
+function renderSaleProducts(){const el=document.getElementById('saleProducts');if(!el)return;let q=(document.getElementById('saleSearch')?.value||'').toLowerCase(),cat=document.getElementById('saleCategory')?.value||'';let arr=db.products.filter(p=>(!q||(p.name+' '+p.code).toLowerCase().includes(q))&&(!cat||p.category===cat));el.innerHTML=arr.map(p=>`<div class="product-card" onclick="addToCart('${p.id}')"><div class="product-photo"><img src="${esc(p.image||'')}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/500x600/eaf3fc/6c91bd?text=Moda-Mira'"><span class="stock-chip">${p.stock} dona · ${esc(p.size||'')}</span></div><div class="product-info"><div class="product-category">${esc(p.category||'Kiyim')}</div><div class="product-name">${esc(p.name)}</div><div class="product-bottom"><span class="product-price">${money(p.price)}</span><span class="add-circle">+</span></div></div></div>`).join('')||'<div class="empty">Mahsulot topilmadi</div>'}
+function addToCart(id){if(!db.shift.open){toast('Savdo qilish uchun avval smenani oching');return}let p=db.products.find(x=>x.id===id);if(!p||p.stock<=0){toast('Mahsulot qoldig‘i yetarli emas');return}let item=cart.find(x=>x.id===id);if(item){if(item.qty>=p.stock){toast('Omborda bundan ko‘p mahsulot yo‘q');return}item.qty++}else cart.push({id,qty:1});renderCart()}
+function changeQty(id,delta){let x=cart.find(i=>i.id===id),p=db.products.find(i=>i.id===id);if(!x)return;x.qty+=delta;if(x.qty<=0)cart=cart.filter(i=>i.id!==id);else if(x.qty>p.stock){x.qty=p.stock;toast('Qoldiqdan oshib ketdi')}renderCart()}
+function choosePay(p){selectedPay=p;document.querySelectorAll('.pay-choice').forEach(b=>b.classList.toggle('selected',b.dataset.pay===p));document.getElementById('creditFields').style.display=p==='Nasiya'?'block':'none'}
+function cartTotal(){let sub=sum(cart,x=>x.qty*(db.products.find(p=>p.id===x.id)?.price||0)),disc=Math.max(0,Number(document.getElementById('discountInput')?.value)||0);return {sub,disc,total:Math.max(0,sub-disc)}}
+function renderCart(){let el=document.getElementById('cartItems');if(!el)return;document.getElementById('cartCount').textContent=sum(cart,x=>x.qty)+' dona';if(!cart.length)el.innerHTML='<div class="cart-empty">Savat hozircha bo‘sh.<br>Mahsulot tanlang.</div>';else el.innerHTML=cart.map(x=>{let p=db.products.find(z=>z.id===x.id);return `<div class="cart-line"><img src="${esc(p.image||'')}" onerror="this.src='https://placehold.co/100x120/eaf3fc/6c91bd?text=MM'"><div><div class="cart-line-name">${esc(p.name)}</div><div class="cart-line-price">${money(p.price)} / dona</div><div class="qty"><button onclick="changeQty('${p.id}',-1)">−</button><span>${x.qty}</span><button onclick="changeQty('${p.id}',1)">+</button></div></div><button class="remove" onclick="changeQty('${p.id}',-${x.qty})">×</button></div>`}).join('');let t=cartTotal();document.getElementById('cartSubtotal').textContent=money(t.sub);document.getElementById('cartDiscountLabel').textContent=money(t.disc);document.getElementById('cartTotal').textContent=money(t.total);document.getElementById('checkoutBtn').disabled=!cart.length||t.total<=0||!db.shift.open}
+function checkout(){if(!cart.length||!db.shift.open)return;let t=cartTotal(),customer='';if(selectedPay==='Nasiya'){customer=document.getElementById('creditName').value.trim();if(!customer){toast('Nasiya uchun mijoz ismini kiriting');return}}let items=cart.map(x=>{let p=db.products.find(z=>z.id===x.id);return {id:p.id,name:p.name,price:p.price,qty:x.qty,code:p.code}});let sale={id:uid(),date:new Date().toISOString(),shiftNo:db.shift.number,items,total:t.total,subtotal:t.sub,discount:t.disc,payment:selectedPay,customer,phone:document.getElementById('creditPhone')?.value||''};db.sales.push(sale);items.forEach(x=>{let p=db.products.find(z=>z.id===x.id);p.stock=Math.max(0,p.stock-x.qty)});if(selectedPay==='Nasiya'){let d=db.debtors.find(x=>x.name.toLowerCase()===customer.toLowerCase()&&x.currency==='UZS');if(!d){d={id:uid(),name:customer,phone:sale.phone,currency:'UZS',total:0,paid:0,history:[]};db.debtors.push(d)}d.total+=t.total;d.history.push({date:sale.date,type:'Nasiya savdo',amount:t.total,note:sale.id})}db.cashOps.push({date:sale.date,type:'Kirim',note:'Savdo '+sale.id,channel:selectedPay,amount:t.total});save();cart=[];document.getElementById('discountInput').value=0;document.getElementById('creditName').value='';document.getElementById('creditPhone').value='';choosePay('Naqd');renderAll();toast('Savdo muvaffaqiyatli yakunlandi · '+sale.id);if(confirm('Chekni chop etishni xohlaysizmi?'))printReceipt(sale)}
+function renderProducts(){let q=(document.getElementById('productSearch')?.value||'').toLowerCase(),cat=document.getElementById('productFilter')?.value||'',sf=document.getElementById('stockFilter')?.value||'';let arr=db.products.filter(p=>(!q||(p.name+' '+p.code).toLowerCase().includes(q))&&(!cat||p.category===cat)&&(!sf||(sf==='low'?p.stock>0&&p.stock<5:p.stock===0)));document.getElementById('pCount').textContent=db.products.length;document.getElementById('pStock').textContent=sum(db.products,p=>p.stock);document.getElementById('pLow').textContent=db.products.filter(p=>p.stock<5).length;document.getElementById('productsTable').innerHTML=arr.map(p=>`<tr><td><div style="display:flex;align-items:center;gap:10px"><img src="${esc(p.image||'')}" style="width:43px;height:48px;border-radius:8px;object-fit:cover" onerror="this.src='https://placehold.co/80x100/eaf3fc/6c91bd?text=MM'"><span class="td-main">${esc(p.name)}</span></div></td><td>${esc(p.category)}</td><td>${esc(p.code)}</td><td>${esc(p.size||'—')} · ${esc(p.color||'—')}</td><td class="td-main">${money(p.price)}</td><td><span class="tag ${p.stock<5?'red':'green'}">${p.stock} dona</span></td><td><button class="btn soft" onclick="editProduct('${p.id}')">Tahrirlash</button> <button class="btn danger" onclick="deleteProduct('${p.id}')">×</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Mahsulotlar mavjud emas</td></tr>';renderCategories()}
+function openModal(title,body,foot,wide=false){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalFoot').innerHTML=foot;document.getElementById('modal').classList.toggle('wide',wide);document.getElementById('modalBackdrop').classList.add('show')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}
+function openProductModal(p=null){let x=p||{name:'',category:'Futbolka',code:'',size:'',color:'',price:'',cost:'',stock:0,image:''};openModal(p?'Mahsulotni tahrirlash':'Yangi mahsulot',`<div class="form-grid"><div class="field full"><label>Mahsulot nomi</label><input id="fName" value="${esc(x.name)}" placeholder="Masalan: Classic T-shirt"></div><div class="field"><label>Kategoriya</label><input id="fCategory" value="${esc(x.category)}" placeholder="Ko‘ylak, shim..."></div><div class="field"><label>Mahsulot kodi</label><input id="fCode" value="${esc(x.code)}" placeholder="MM-001"></div><div class="field"><label>O‘lchamlar</label><input id="fSize" value="${esc(x.size)}" placeholder="S / M / L"></div><div class="field"><label>Rang</label><input id="fColor" value="${esc(x.color)}" placeholder="Oq, qora..."></div><div class="field"><label>Sotuv narxi (so‘m)</label><input id="fPrice" type="number" value="${x.price}"></div><div class="field"><label>Kelish narxi (so‘m)</label><input id="fCost" type="number" value="${x.cost}"></div><div class="field"><label>Ombor qoldig‘i</label><input id="fStock" type="number" value="${x.stock}"></div><div class="field"><label>Rasm URL manzili</label><input id="fImage" value="${esc(x.image)}" placeholder="https://..."></div><div class="field full"><label>Yoki qurilmadan rasm tanlang</label><input id="fImageFile" type="file" accept="image/*" onchange="readProductImage(event)"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><label class="btn soft" for="fCameraFile"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Kamera orqali suratga olish</label><input id="fCameraFile" type="file" accept="image/*" capture="environment" style="display:none" onchange="readProductImage(event)"></div><img id="fImagePreview" src="${esc(x.image||'')}" style="${x.image?'':'display:none;'}width:110px;height:110px;object-fit:cover;border-radius:12px;margin-top:10px"></div><input type="hidden" id="fImageData" value=""></div>`, `<button class="btn" onclick="closeModal()">Bekor qilish</button><button class="btn primary" onclick="saveProduct('${p?.id||''}')">Saqlash</button>`,true)}
+function readProductImage(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),m=1000,sc=Math.min(1,m/Math.max(im.width,im.height));c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let data=c.toDataURL('image/jpeg',.82);document.getElementById('fImageData').value=data;let pr=document.getElementById('fImagePreview');if(pr){pr.src=data;pr.style.display='block'}};im.src=r.result};r.readAsDataURL(f)}
+function editProduct(id){let p=db.products.find(x=>x.id===id);if(p)openProductModal(p)}
+function saveProduct(id){let name=document.getElementById('fName').value.trim(),price=Number(document.getElementById('fPrice').value);if(!name||price<=0){toast('Mahsulot nomi va narxini kiriting');return}let p={id:id||uid(),name,category:document.getElementById('fCategory').value.trim()||'Boshqa',code:document.getElementById('fCode').value.trim()||uid(),size:document.getElementById('fSize').value,color:document.getElementById('fColor').value,price,cost:Number(document.getElementById('fCost').value)||0,stock:Math.max(0,Number(document.getElementById('fStock').value)||0),image:document.getElementById('fImageData').value||document.getElementById('fImage').value||'https://placehold.co/500x600/eaf3fc/6c91bd?text=Moda-Mira'};let i=db.products.findIndex(x=>x.id===id);if(i>=0)db.products[i]=p;else db.products.push(p);save();closeModal();renderAll();toast('Mahsulot saqlandi')}
+function deleteProduct(id){if(!confirm('Mahsulotni o‘chirasizmi?'))return;db.products=db.products.filter(p=>p.id!==id);save();renderAll();toast('Mahsulot o‘chirildi')}
+function openDebtorModal(){openModal('Qarzdor qo‘shish',`<div class="form-grid"><div class="field full"><label>F.I.Sh.</label><input id="debName" placeholder="Mijoz ismi"></div><div class="field"><label>Telefon</label><input id="debPhone" placeholder="+998"></div><div class="field"><label>Valyuta</label><select id="debCurrency"><option value="UZS">UZS — so‘m</option><option value="USD">USD — dollar</option></select></div><div class="field"><label>Boshlang‘ich qarz</label><input id="debAmount" type="number" min="0" value="0"></div><div class="field"><label>Izoh</label><input id="debNote" placeholder="Ixtiyoriy"></div></div>`,`<button class="btn" onclick="closeModal()">Bekor qilish</button><button class="btn primary" onclick="saveDebtor()">Saqlash</button>`)}
+function saveDebtor(){let name=document.getElementById('debName').value.trim(),amount=Number(document.getElementById('debAmount').value)||0,currency=document.getElementById('debCurrency').value;if(!name){toast('Mijoz ismini kiriting');return}db.debtors.push({id:uid(),name,phone:document.getElementById('debPhone').value,currency,total:amount,paid:0,history:amount?[{date:new Date().toISOString(),type:'Boshlang‘ich qarz',amount,note:document.getElementById('debNote').value}]:[]});save();closeModal();renderAll();toast('Qarzdor qo‘shildi')}
+function renderDebtors(){let q=(document.getElementById('debtorSearch')?.value||'').toLowerCase();let arr=db.debtors.filter(d=>(d.name+' '+d.phone).toLowerCase().includes(q));let uz=sum(db.debtors.filter(d=>d.currency==='UZS'),d=>Math.max(0,d.total-d.paid)),us=sum(db.debtors.filter(d=>d.currency==='USD'),d=>Math.max(0,d.total-d.paid));document.getElementById('debtUZS').textContent=money(uz);document.getElementById('debtUSD').textContent=usd(us);document.getElementById('debtCount').textContent=db.debtors.filter(d=>d.total>d.paid).length+' ta';document.getElementById('debtorsTable').innerHTML=arr.map(d=>{let left=Math.max(0,d.total-d.paid),fmt=d.currency==='USD'?usd:money;return `<tr><td class="td-main">${esc(d.name)}</td><td>${esc(d.phone||'—')}</td><td><span class="tag">${d.currency}</span></td><td>${fmt(d.total)}</td><td>${fmt(d.paid)}</td><td class="td-main">${fmt(left)}</td><td><button class="btn soft" onclick="payDebt('${d.id}')">To‘lov</button> <button class="btn" onclick="debtHistory('${d.id}')">Tarix</button> <button class="btn danger" onclick="deleteDebtor('${d.id}')">×</button></td></tr>`}).join('')||'<tr><td colspan="7" class="empty">Qarzdorlar topilmadi</td></tr>'}
+function payDebt(id){let d=db.debtors.find(x=>x.id===id);if(!d)return;let fmt=d.currency==='USD'?usd:money;openModal('Qarzni to‘lash',`<p style="font-size:12px;color:#8291a5;margin-top:0">${esc(d.name)} · Qoldiq: <b>${fmt(d.total-d.paid)}</b></p><div class="form-grid"><div class="field"><label>To‘lov summasi (${d.currency})</label><input id="debtPayAmount" type="number" min="0.01" max="${d.total-d.paid}" step="${d.currency==='USD'?'0.01':'1000'}"></div><div class="field"><label>To‘lov usuli</label><select id="debtPayMethod"><option>Naqd</option><option>Uzcard</option><option>Humo</option><option>Click</option></select></div><div class="field full"><label>Izoh</label><input id="debtPayNote" placeholder="Ixtiyoriy"></div></div>`,`<button class="btn" onclick="closeModal()">Bekor qilish</button><button class="btn primary" onclick="saveDebtPayment('${id}')">To‘lovni saqlash</button>`)}
+function saveDebtPayment(id){let d=db.debtors.find(x=>x.id===id),a=Number(document.getElementById('debtPayAmount').value);if(!d||a<=0||a>d.total-d.paid){toast('To‘lov summasini tekshiring');return}let date=new Date().toISOString(),method=document.getElementById('debtPayMethod').value;d.paid+=a;d.history.push({date,type:'Qarz to‘lovi · '+method,amount:a,note:document.getElementById('debtPayNote').value});if(d.currency==='UZS')db.cashOps.push({date,type:'Kirim',note:'Qarz to‘lovi: '+d.name,channel:method,amount:a});save();closeModal();renderAll();toast('Qarz to‘lovi saqlandi')}
+function debtHistory(id){let d=db.debtors.find(x=>x.id===id);if(!d)return;let fmt=d.currency==='USD'?usd:money;openModal('To‘lovlar tarixi · '+d.name,`<div style="display:flex;justify-content:space-between;background:#f4f9ff;padding:13px;border-radius:12px;margin-bottom:12px"><div><small style="color:#91a0b3">Jami qarz</small><div style="font-weight:900">${fmt(d.total)}</div></div><div><small style="color:#91a0b3">To‘langan</small><div style="font-weight:900;color:#16a477">${fmt(d.paid)}</div></div><div><small style="color:#91a0b3">Qoldiq</small><div style="font-weight:900;color:#d65b67">${fmt(d.total-d.paid)}</div></div></div>${(d.history||[]).slice().reverse().map(h=>`<div style="padding:12px 3px;border-bottom:1px solid #edf1f6;display:flex;justify-content:space-between;gap:10px"><div><b style="font-size:12px">${esc(h.type)}</b><div style="font-size:10px;color:#98a6b8;margin-top:4px">${dateTime(h.date)} · ${esc(h.note||'')}</div></div><b style="font-size:12px;color:${h.type.includes('to‘lovi')?'#16a477':'#40536b'}">${fmt(h.amount)}</b></div>`).join('')||'<div class="empty">Tarix mavjud emas</div>'}`,`<button class="btn primary" onclick="closeModal()">Yopish</button>`,true)}
+function deleteDebtor(id){if(!confirm('Qarzdor yozuvini o‘chirishni tasdiqlaysizmi?'))return;db.debtors=db.debtors.filter(x=>x.id!==id);save();renderAll()}
+function openExpenseModal(){openModal('Xarajat qo‘shish',`<div class="form-grid"><div class="field"><label>Xarajat turi</label><select id="exType"><option>Ijara</option><option>Kommunal</option><option>Maosh</option><option>Transport</option><option>Reklama</option><option>Mahsulot xaridi</option><option>Boshqa</option></select></div><div class="field"><label>Summa (so‘m)</label><input id="exAmount" type="number" min="1"></div><div class="field"><label>To‘lov usuli</label><select id="exPay"><option>Naqd</option><option>Uzcard</option><option>Humo</option><option>Click</option></select></div><div class="field"><label>Sana</label><input id="exDate" type="date" value="${today()}"></div><div class="field full"><label>Izoh</label><input id="exNote" placeholder="Xarajat haqida"></div></div>`,`<button class="btn" onclick="closeModal()">Bekor qilish</button><button class="btn primary" onclick="saveExpense()">Saqlash</button>`)}
+function saveExpense(){let a=Number(document.getElementById('exAmount').value);if(a<=0){toast('Summani kiriting');return}let date=new Date(document.getElementById('exDate').value+'T12:00:00').toISOString(),type=document.getElementById('exType').value,pay=document.getElementById('exPay').value;db.expenses.push({id:uid(),date,type,note:document.getElementById('exNote').value,amount:a,payment:pay});db.cashOps.push({date,type:'Chiqim',note:type+' · '+document.getElementById('exNote').value,channel:pay,amount:a});save();closeModal();renderAll();toast('Xarajat saqlandi')}
+function renderExpenses(){let todayExp=sum(db.expenses.filter(x=>x.date.slice(0,10)===today()),x=>x.amount);document.getElementById('todayExpense').textContent=money(todayExp);document.getElementById('allExpense').textContent=money(sum(db.expenses,x=>x.amount));document.getElementById('expensesTable').innerHTML=db.expenses.slice().reverse().map(x=>`<tr><td>${dateTime(x.date)}</td><td class="td-main">${esc(x.type)}</td><td>${esc(x.note||'—')}</td><td>${esc(x.payment)}</td><td class="td-main">${money(x.amount)}</td><td><button class="btn danger" onclick="deleteExpense('${x.id}')">×</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Xarajatlar mavjud emas</td></tr>'}
+function deleteExpense(id){if(!confirm('Xarajatni o‘chirasizmi?'))return;let x=db.expenses.find(a=>a.id===id);db.expenses=db.expenses.filter(a=>a.id!==id);if(x)db.cashOps=db.cashOps.filter(a=>!(a.note||'').includes(x.type+' · '+(x.note||''))||a.amount!==x.amount);save();renderAll()}
+function cashBalance(channel){let ops=db.cashOps.filter(x=>x.channel===channel);return sum(ops,x=>x.type==='Chiqim'?-x.amount:x.amount)}
+function renderCash(){['Naqd','Uzcard','Humo','Click'].forEach((p,i)=>document.getElementById(['cashNaqd','cashUzcard','cashHumo','cashClick'][i]).textContent=money(cashBalance(p)));document.getElementById('cashTable').innerHTML=db.cashOps.slice().reverse().map(x=>`<tr><td>${dateTime(x.date)}</td><td><span class="tag ${x.type==='Kirim'?'green':'red'}">${x.type}</span></td><td>${esc(x.note||'—')}</td><td>${esc(x.channel)}</td><td class="td-main">${x.type==='Chiqim'?'−':'+'}${money(x.amount)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Kassa harakatlari mavjud emas</td></tr>'}
+function openCashModal(){openModal('Kassa amaliyoti',`<div class="form-grid"><div class="field"><label>Amaliyot</label><select id="cashType"><option>Kirim</option><option>Chiqim</option></select></div><div class="field"><label>To‘lov kanali</label><select id="cashChannel"><option>Naqd</option><option>Uzcard</option><option>Humo</option><option>Click</option></select></div><div class="field"><label>Summa (so‘m)</label><input id="cashAmount" type="number" min="1"></div><div class="field"><label>Izoh</label><input id="cashNote"></div></div>`,`<button class="btn" onclick="closeModal()">Bekor qilish</button><button class="btn primary" onclick="saveCashOp()">Saqlash</button>`)}
+function saveCashOp(){let a=Number(document.getElementById('cashAmount').value);if(a<=0)return toast('Summani kiriting');db.cashOps.push({date:new Date().toISOString(),type:document.getElementById('cashType').value,channel:document.getElementById('cashChannel').value,amount:a,note:document.getElementById('cashNote').value||'Qo‘lda kiritilgan amaliyot'});save();closeModal();renderAll();toast('Kassa amaliyoti saqlandi')}
+function renderReports(){let total=sum(db.sales,s=>s.total);document.getElementById('rSales').textContent=money(total);document.getElementById('rOrders').textContent=db.sales.length;document.getElementById('rAverage').textContent=money(db.sales.length?total/db.sales.length:0);document.getElementById('rDebt').textContent=money(sum(db.debtors.filter(d=>d.currency==='UZS'),d=>Math.max(0,d.total-d.paid)));document.getElementById('ringTotal').innerHTML=money(total)+'<small>Jami savdo</small>';let pays=['Naqd','Uzcard','Humo','Click','Nasiya'];document.getElementById('reportPayLegend').innerHTML=pays.map(p=>`<div class="sum-row"><span>${p}</span><b>${money(sum(db.sales.filter(s=>s.payment===p),s=>s.total))}</b></div>`).join('');let counts={};db.sales.forEach(s=>s.items.forEach(i=>counts[i.name]=(counts[i.name]||0)+i.qty));document.getElementById('topProducts').innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n,v],i)=>`<div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f0f3f7;font-size:11px"><span><b style="color:#a3b1c1;margin-right:8px">0${i+1}</b>${esc(n)}</span><b>${v} dona</b></div>`).join('')||'<div class="empty">Hozircha ma’lumot yo‘q</div>';let date=document.getElementById('reportDate')?.value||'';let arr=db.sales.filter(s=>!date||s.date.slice(0,10)===date).slice().reverse();document.getElementById('salesHistory').innerHTML=arr.map(s=>`<tr><td class="td-main">${s.id}</td><td>${dateTime(s.date)}</td><td>${esc(s.customer||'—')}</td><td>${s.items.map(i=>esc(i.name)+' ×'+i.qty).join(', ')}</td><td><span class="tag">${s.payment}</span></td><td class="td-main">${money(s.total)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Savdolar mavjud emas</td></tr>'}
+function renderShifts(){let ss=shiftSales(),total=sum(ss,s=>s.total);document.getElementById('shiftTitle').textContent=db.shift.open?'Smena №'+db.shift.number+' ochiq':'Smena yopilgan';document.getElementById('shiftDescription').textContent=db.shift.open?'Ochilgan vaqt: '+dateTime(db.shift.openedAt):'Yangi savdo boshlash uchun smenani oching.';document.getElementById('shiftStatusText').textContent=db.shift.open?'FAOL':'YOPIQ';document.getElementById('shiftStatusText').style.color=db.shift.open?'#16a477':'#d69b3b';document.getElementById('shiftToggle').textContent=db.shift.open?'Smenani yopish':'Yangi smena ochish';document.getElementById('salesShiftTag').textContent=db.shift.open?'● Smena ochiq':'● Smena yopiq';document.getElementById('shiftSales').textContent=money(total);document.getElementById('shiftOrders').textContent=ss.length;document.getElementById('shiftCash').textContent=money(sum(ss.filter(s=>s.payment==='Naqd'),s=>s.total));document.getElementById('shiftCredit').textContent=money(sum(ss.filter(s=>s.payment==='Nasiya'),s=>s.total));document.getElementById('shiftHistory').innerHTML=db.shifts.slice().reverse().map(s=>`<tr><td class="td-main">№${s.number}</td><td>${dateTime(s.openedAt)}</td><td>${dateTime(s.closedAt)}</td><td>${s.orders}</td><td class="td-main">${money(s.total)}</td><td><span class="tag green">Yopilgan</span></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Yopilgan smenalar yo‘q</td></tr>'}
+function toggleShift(){if(db.shift.open){if(!confirm('Smenani yopasizmi? Joriy smena statistikasi arxivga saqlanadi.'))return;let ss=shiftSales();db.shifts.push({number:db.shift.number,openedAt:db.shift.openedAt,closedAt:new Date().toISOString(),orders:ss.length,total:sum(ss,s=>s.total),sales: ss.map(s=>s.id)});db.shift.open=false;save();cart=[];renderAll();toast('Smena yopildi. Hisobot tarixda saqlandi')}else{db.shift={open:true,number:Math.max(0,...db.shifts.map(s=>s.number),db.shift.number)+1,openedAt:new Date().toISOString()};save();renderAll();toast('Yangi smena ochildi')}}
+function printShift(){let ss=shiftSales();printDoc('Moda-Mira · Smena hisoboti',`<h2>Smena №${db.shift.number}</h2><p>${dateTime(db.shift.openedAt)} — ${db.shift.open?'Hozir': 'Yopilgan'}</p><h3>Jami savdo: ${money(sum(ss,s=>s.total))}</h3><p>Cheklar: ${ss.length}</p>${ss.map(s=>`<p>${s.id} · ${s.payment} · ${money(s.total)}</p>`).join('')}`)}
+function printReceipt(s){printDoc('Moda-Mira · Chek',`<h2>Moda-Mira</h2><p>${s.id}</p><p>${dateTime(s.date)}</p><hr>${s.items.map(i=>`<p>${i.name} × ${i.qty} — ${money(i.price*i.qty)}</p>`).join('')}<hr><h3>Jami: ${money(s.total)}</h3><p>To‘lov: ${s.payment}</p><p>Xaridingiz uchun rahmat!</p>`)}
+function printDoc(title,body){let w=window.open('','_blank','width=420,height=650');if(!w)return;w.document.write(`<html><head><title>${title}</title><style>body{font:14px Arial;padding:25px;color:#17243a}h2{text-align:center}p{padding:5px 0;border-bottom:1px dashed #ddd}</style></head><body>${body}<script>window.print()<\/script>
+
+
+<style>
+/* Moda-Mira responsive refinement: phones + touch POS */
+:root{--mobile-gutter:clamp(10px,3.2vw,18px)}
+html{width:100%;overflow-x:hidden;scroll-padding-top:72px;-webkit-tap-highlight-color:transparent}
+body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+.app{width:100%;max-width:100%;min-width:0}
+.main,.page,.panel,.grid,.products-layout,.product-grid,.toolbar,.table-wrap{min-width:0;max-width:100%}
+button,.btn,.nav-btn,.pay-choice,.checkout,.qty button,.remove,.modal-close{touch-action:manipulation}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b8d9ff;outline-offset:2px}
+img{max-width:100%}
+.table-wrap{width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.table-wrap table{width:100%;min-width:640px}
+.field input,.field select,.field textarea,.search input{min-width:0;max-width:100%;font-size:16px}
+/* Touch POS: larger controls, stable cart column and internal cart scrolling */
+@media (min-width:761px) and (pointer:coarse){
+  .app{min-height:100dvh}
+  .sidebar{height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+  .topbar{min-height:72px}
+  .main{padding:clamp(20px,2vw,34px)}
+  .nav-btn,.btn,.pay-choice,.checkout,.qty button,.remove{min-height:48px}
+  .products-layout{grid-template-columns:minmax(0,1fr) minmax(320px, min(35vw,420px));align-items:start;gap:18px}
+  .cart-panel{position:sticky;top:88px;max-height:calc(100dvh - 104px);display:flex;flex-direction:column;min-height:0}
+  .cart-summary{order:0;flex:none}
+  .cart-head{order:1;flex:none}
+  .cart-items{order:2;flex:1 1 auto;min-height:100px;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+  .product-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  .product-photo{height:clamp(180px,18vw,260px)}
+}
+/* Phone layout */
+@media (max-width:760px){
+  html,body{min-height:100%;}
+  .app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:58px minmax(0,1fr);min-height:100dvh;min-height:100svh}
+  .sidebar{display:none!important}
+  .topbar{grid-column:1;position:sticky;top:0;z-index:35;height:58px;min-height:58px;padding:0 var(--mobile-gutter);gap:8px}
+  .crumb{font-size:14px;line-height:1.2;min-width:0}
+  .crumb small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+  .top-actions{gap:7px;flex:none}
+  .avatar{width:32px;height:32px;border-radius:10px}
+  .date-pill{display:none}
+  .main{grid-column:1;padding:14px var(--mobile-gutter) calc(92px + env(safe-area-inset-bottom));width:100%;}
+  .page-heading{align-items:flex-start;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+  .page-heading>div{min-width:0;flex:1 1 180px}
+  .page-heading h1{font-size:clamp(18px,5vw,21px);line-height:1.25;letter-spacing:-.45px}
+  .page-heading p{font-size:11px;line-height:1.45;margin-top:5px}
+  .page-heading>.btn,.page-heading>button{flex:0 0 auto;max-width:100%;white-space:normal}
+  .grid{gap:10px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px;margin-bottom:12px}
+  .stat{padding:12px;min-height:102px;border-radius:14px}
+  .stat-top{font-size:10px;gap:5px}
+  .stat-icon{width:28px;height:28px;flex:none}
+  .stat-value{font-size:clamp(15px,4.5vw,19px);line-height:1.2;white-space:normal;overflow-wrap:anywhere;margin-top:10px}
+  .stat-foot{font-size:9px;line-height:1.35}
+  .dash-grid,.report-grid,.debt-cards{grid-template-columns:minmax(0,1fr)!important}
+  .panel{border-radius:15px}
+  .panel-head{padding:14px 14px 11px;gap:8px;flex-wrap:wrap}
+  .panel-title{font-size:13px}
+  .chart-wrap{height:190px;padding:0 10px 12px}
+  .pay-list{padding:5px 13px 14px;gap:12px}
+  .toolbar{display:flex;gap:8px;margin-bottom:12px}
+  .toolbar .search{flex:1 1 100%;min-width:0}
+  .toolbar select,.toolbar>.btn{flex:1 1 calc(50% - 5px);min-width:0;max-width:100%;white-space:normal}
+  .search input{height:46px;padding-left:39px;border-radius:11px}
+  .products-layout{display:flex;flex-direction:column;gap:13px;width:100%}
+  .products-layout>div{width:100%;min-width:0}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .product-card{min-width:0;border-radius:13px}
+  .product-photo{height:clamp(125px,39vw,190px)}
+  .product-info{padding:9px}
+  .product-category{font-size:8px;letter-spacing:.6px}
+  .product-name{font-size:11px;line-height:1.35;white-space:normal;min-height:29px;overflow-wrap:anywhere}
+  .product-price{font-size:12px;overflow-wrap:anywhere}
+  .add-circle{width:34px;height:34px;min-width:34px;min-height:34px}
+  .cart-panel{position:static;top:auto;width:100%;max-height:none;overflow:hidden;border-radius:15px}
+  .cart-summary{padding:12px;}
+  .cart-head{padding:13px 14px}
+  .cart-items{max-height:34dvh;min-height:84px;padding:8px 12px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .cart-line{grid-template-columns:42px minmax(0,1fr) auto;gap:8px;padding:9px 0}
+  .cart-line img{width:42px;height:46px}
+  .cart-line-name{font-size:11px;overflow-wrap:anywhere}
+  .cart-line-price{font-size:10px}
+  .qty{gap:6px}
+  .qty button,.remove{min-width:36px;min-height:36px}
+  .sum-row{font-size:11px}
+  .sum-row.total{font-size:14px}
+  .payment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .pay-choice{min-height:44px;padding:9px 5px;font-size:11px}
+  .pay-choice:last-child{grid-column:span 2}
+  .checkout{min-height:52px;margin-top:11px;font-size:12px}
+  .mobile-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;position:fixed;z-index:60;left:0;right:0;bottom:0;width:100%;padding:6px 4px calc(6px + env(safe-area-inset-bottom));min-height:calc(62px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #e7edf5;box-shadow:0 -5px 20px rgba(30,65,110,.07)}
+  .mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:48px;padding:4px 1px;background:transparent;color:#8291a5;font-size:9px;line-height:1.1;font-weight:800;white-space:nowrap}
+  .mobile-nav button.active{color:#2879df}
+  .mobile-nav svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+  .table-wrap{border-radius:0 0 15px 15px}
+  .table-wrap table{min-width:680px}
+  th{font-size:9px;padding:11px 10px;white-space:nowrap}
+  td{font-size:11px;padding:11px 10px;vertical-align:middle}
+  .form-grid{grid-template-columns:minmax(0,1fr)!important;gap:11px}
+  .field.full{grid-column:auto}
+  .field label{font-size:11px}
+  .field input,.field select,.field textarea{width:100%;min-height:46px;padding:11px 12px;font-size:16px}
+  .btn{min-height:43px;padding:10px 12px;font-size:11px}
+  .modal-backdrop{align-items:flex-end;justify-content:center;padding:7px 7px calc(7px + env(safe-area-inset-bottom));}
+  .modal,.modal.wide{width:100%;max-width:620px;max-height:calc(100dvh - 14px - env(safe-area-inset-bottom));overflow:hidden;display:flex;flex-direction:column;border-radius:19px 19px 12px 12px}
+  .modal-head{flex:none;padding:15px 16px}
+  .modal-head h3{font-size:15px}
+  .modal-body{padding:14px 16px;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
+  .modal-foot{flex:none;padding:11px 16px calc(11px + env(safe-area-inset-bottom));gap:8px;flex-wrap:wrap;background:#fff}
+  .modal-foot .btn{flex:1 1 auto}
+  .toast{left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));text-align:center;max-width:none}
+  .shift-banner{padding:16px;gap:10px;flex-wrap:wrap}
+  .shift-banner h2{font-size:16px}
+  .debt-card{padding:14px}
+  .report-box{padding:14px}
+  #page-cash .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #page-cash .page-heading>.btn{white-space:normal}
+  .mm-cash-return table{min-width:690px}
+}
+@media(max-width:380px){
+  .mobile-nav button{font-size:8px}
+  .mobile-nav svg{width:19px;height:19px}
+  .product-photo{height:124px}
+  .stat{padding:10px}
+  .stat-value{font-size:15px}
+  .page-heading h1{font-size:18px}
+}
+/* Landscape phones: retain room for content and navigation */
+@media(max-width:900px) and (orientation:landscape){
+  .app{grid-template-rows:54px minmax(0,1fr)}
+  .topbar{height:54px;min-height:54px}
+  .main{padding-top:11px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .mobile-nav{min-height:calc(54px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,minmax(0,1fr))}
+  .mobile-nav button{min-height:42px;flex-direction:row;gap:6px;font-size:9px}
+  .mobile-nav svg{width:18px;height:18px}
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .product-photo{height:clamp(100px,24vw,150px)}
+}
+
+</style>
+</body></html>`);w.document.close()}
+function exportCSV(){let rows=[['Chek','Sana','Mijoz','To‘lov','Jami'] ,...db.sales.map(s=>[s.id,dateTime(s.date),s.customer,s.payment,s.total])];let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\n');download('moda-mira-savdolar.csv',csv,'text/csv;charset=utf-8');}
+function backupData(){download('moda-mira-backup.json',JSON.stringify(db,null,2),'application/json')}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.products||!d.sales)throw 0;db={...defaults(),...d};save();renderAll();toast('Zaxira tiklandi')}catch(x){toast('Zaxira fayli noto‘g‘ri')}};r.readAsText(f)}
+function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function saveSettings(){db.settings={store:document.getElementById('settingStore').value,cashier:document.getElementById('settingCashier').value,phone:document.getElementById('settingPhone').value};save();toast('Sozlamalar saqlandi')}
+function deleteExpense(id){if(!confirm('Xarajatni o‘chirishni tasdiqlaysizmi?'))return;db.expenses=db.expenses.filter(x=>x.id!==id);save();renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+navIcons();renderAll();window.addEventListener('resize',()=>{if(activePage==='dashboard')drawChart(shiftSales())});
+
+const mmStyle=document.createElement('style');mmStyle.textContent='\n.mm-extra{margin:16px 0;padding:16px;border:1px solid #e3edf8;border-radius:16px;background:#fff}\n.mm-extra h3{font:800 14px Manrope;margin:0 0 12px}.mm-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.mm-extra input,.mm-extra select{padding:10px;border:1px solid #e4ebf4;border-radius:10px;min-width:120px}.mm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mm-kpi{background:#f5f9ff;border-radius:12px;padding:12px}.mm-kpi small{display:block;color:#8493a8;font-size:10px}.mm-kpi b{display:block;margin-top:6px;font-size:14px}.mm-danger{background:#fff0f1;color:#d84d5b}.mm-scanvideo{width:100%;max-height:260px;object-fit:cover;background:#111;border-radius:12px}.mm-action{padding:9px 12px;border-radius:10px;background:#edf6ff;color:#2878df;font-weight:800;display:inline-flex;align-items:center;gap:7px}.ui-icon{width:17px;height:17px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}\n@media(max-width:650px){.mm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-extra{padding:12px}.mm-extra input{flex:1;min-width:100px}}\n';document.head.appendChild(mmStyle);
+const mmZX=document.createElement('script');mmZX.src='https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';document.head.appendChild(mmZX);
+
+
+/* Moda-Mira qo‘shimcha modullari */
+(function(){
+ const $=id=>document.getElementById(id), fmt=n=>money(n), day=s=>(s||'').slice(0,10);
+ function ensure(){
+  if(!$('mmExtraNav')){
+   const b=document.createElement('button');b.className='nav-btn';b.dataset.page='customers';b.id='mmExtraNav';b.textContent=' Mijozlar';$('sideNav').insertBefore(b,$('sideNav').lastElementChild);b.addEventListener('click',()=>go('customers'));
+   const m=document.createElement('button');m.dataset.page='customers';m.innerHTML='<span>Mijozlar</span>';m.addEventListener('click',()=>go('customers'));$('mobileNav').appendChild(m);
+  }
+  if(!$('page-customers')){$('page-settings').insertAdjacentHTML('beforebegin',`<section class="page" id="page-customers"><div class="page-heading"><div><h1>Mijozlar ro‘yxati</h1><p>Mijozlar savdosi va aloqa ma’lumotlari.</p></div><button class="btn primary" onclick="mmAddCustomer()">＋ Mijoz qo‘shish</button></div><div class="toolbar"><input id="mmCustomerSearch" class="btn" placeholder="Mijoz qidirish..." oninput="mmRenderCustomers()"></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Mijoz</th><th>Telefon</th><th>Savdolar</th><th>Jami xarid</th><th>Amal</th></tr></thead><tbody id="mmCustomers"></tbody></table></div></div></section>`)}
+  const sales=$('page-sales');
+  if(!$('mmScanTools'))sales.querySelector('.toolbar').insertAdjacentHTML('afterend',`<div class="mm-extra" id="mmScanTools"><div class="mm-row"><input id="mmBarcodeInput" placeholder="Shtrix-kod skanerlang — avtomatik savatga qo‘shiladi" autocomplete="off"><button class="mm-action" onclick="mmBarcodeAdd()">Kodni qo‘shish</button><button class="mm-action" type="button" onclick="mmStartScan('sale')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Kamera orqali skanerlash</button><button class="btn mm-danger" onclick="mmClearCart()">Savatni butunlay tozalash</button></div><div id="mmScannerBox"></div></div>`);
+  if(!$('mmProfitSummary'))$('page-products').querySelector('.panel').insertAdjacentHTML('beforebegin',`<div class="mm-extra" id="mmProfitSummary"><h3>Ombor va foyda ko‘rsatkichlari</h3><div class="mm-kpis"><div class="mm-kpi"><small>Barcha mahsulot turi</small><b id="mmSku">0</b></div><div class="mm-kpi"><small>Jami dona</small><b id="mmUnits">0</b></div><div class="mm-kpi"><small>Ombor kelish qiymati</small><b id="mmCostValue">0</b></div><div class="mm-kpi"><small>Taxminiy sof foyda*</small><b id="mmProfit">0</b></div></div><small style="color:#9aa7b8">* Sotilgan mahsulotlar tannarxi ma’lum bo‘lganida hisoblanadi; doimiy xarajatlar chegirilmagan.</small></div>`);
+  if(!$('mmReportRange'))$('page-reports').querySelector('.panel[style]').insertAdjacentHTML('beforebegin',`<div class="mm-extra" id="mmReportRange"><h3>Davr bo‘yicha hisobot</h3><div class="mm-row"><label>Boshlanish <input type="date" id="mmFrom"></label><label>Tugash <input type="date" id="mmTo"></label><button class="mm-action" onclick="mmRangeReport()">Hisoblash</button><button class="btn" onclick="mmExportExcel()">Excel (.xlsx)</button></div><div id="mmRangeResult" style="margin-top:12px;color:#52637a;font-size:12px">Sana oralig‘ini tanlang.</div></div>`);
+  if(!$('mmRefunds'))$('page-reports').insertAdjacentHTML('beforeend',`<div class="mm-extra" id="mmRefunds"><h3>Vozvratlar tarixi</h3><div class="table-wrap"><table><thead><tr><th>Sana</th><th>Chek</th><th>Mahsulot</th><th>Summa</th></tr></thead><tbody id="mmRefundTable"></tbody></table></div></div>`);
+  if(!$('mmDueDash'))$('page-dashboard').insertAdjacentHTML('beforeend',`<div class="mm-extra" id="mmDueDash"><h3>Bugun qaytarilishi kerak bo‘lgan qarzlar</h3><div id="mmDueList"></div></div>`);
+  if(!$('mmMonthStat'))$('page-dashboard').querySelector('.grid.stats').insertAdjacentHTML('beforeend',`<div class="stat"><div class="stat-top">Shu oydagi savdo</div><div class="stat-value" id="mmMonthSales">0 so‘m</div><div class="stat-foot">Joriy oy jami</div></div>`);
+  // Product modal barcode, margin controls are injected when opened.
+  if(!$('mmSettingsExtra'))$('page-settings .form-grid').insertAdjacentHTML('beforeend',`<div class="field full" id="mmSettingsExtra"><label>Do‘kon rahbari SMS raqami</label><input id="mmManagerPhone" placeholder="+998901234567" value="${(db.settings.managerPhone||'')}"><small style="color:#91a0b3">Smena yakunida SMS matni shu raqamga tayyorlanadi.</small></div>`);
+ }
+ const oldGo=window.go;
+ window.go=function(page){if(page==='customers'){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-customers'));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('crumb').innerHTML='Mijozlar<small>Mijozlar ro‘yxati va xaridlari</small>';activePage=page;mmRenderCustomers();window.scrollTo({top:0,behavior:'smooth'});return;}oldGo(page);};
+ const oldRender=window.renderAll;
+ window.renderAll=function(){oldRender();try{mmRenderExtra()}catch(e){console.warn(e)}};
+ window.mmClearCart=function(){if(!cart.length)return toast('Savat allaqachon bo‘sh');if(!confirm('Savatdagi barcha mahsulotlar o‘chirilsinmi?'))return;cart=[];renderCart();toast('Savat tozalandi')};
+ window.mmBarcodeAdd=function(raw){let field=$('mmBarcodeInput'),v=String(raw??field?.value??'').trim();if(!v)return;let p=db.products.find(x=>String(x.code||'').trim().toLowerCase()===v.toLowerCase());if(!p){toast('Bu shtrix-kodli mahsulot topilmadi: '+v);if(field)field.value='';return}addToCart(p.id);if(field){field.value='';field.focus()} };
+ let scanReader=null;
+ window.mmStartScan=async function(mode){let box=$('mmScannerBox');if(mode==='product'&&$('modalBody')){if(!box){$('modalBody').insertAdjacentHTML('beforeend','<div id="mmScannerBox"></div>');box=$('mmScannerBox')}else $('modalBody').appendChild(box)}box.innerHTML='<video class="mm-scanvideo" id="mmVideo" playsinline></video><button class="btn mm-danger" onclick="mmStopScan()">Skanerni yopish</button>';if(!navigator.mediaDevices?.getUserMedia){toast('Kamera uchun HTTPS yoki localhost kerak');return}try{if(!window.ZXing){toast('Skaner kutubxonasi yuklanmadi');return}scanReader=new ZXing.BrowserMultiFormatReader();scanReader.decodeFromVideoDevice(undefined,'mmVideo',(result,err)=>{if(result){let code=result.getText();mmStopScan();if(mode==='sale'){$('mmBarcodeInput').value=code;mmBarcodeAdd()}else{$('fCode').value=code;toast('Shtrix-kod kiritildi')}}});}catch(e){toast('Kameraga ruxsat bering yoki HTTPS orqali oching')}}
+ window.mmStopScan=function(){try{scanReader?.reset()}catch(e){}scanReader=null;if($('mmScannerBox'))$('mmScannerBox').innerHTML=''};
+ // USB/Bluetooth barcode scanners act like a keyboard: capture their rapid key burst globally.
+ // No need to click the scanner field or press a separate scan button.
+ let wedge='',wedgeTimer=null,lastWedgeKey=0,wedgeFast=true;
+ document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(/^[0-9A-Za-z]$/.test(e.key)){
+   const now=performance.now(),gap=lastWedgeKey?now-lastWedgeKey:0;
+   if(gap>100) { wedge=''; wedgeFast=true; }
+   if(gap>65) wedgeFast=false;
+   lastWedgeKey=now;wedge+=e.key;clearTimeout(wedgeTimer);wedgeTimer=setTimeout(()=>{wedge='';wedgeFast=true;lastWedgeKey=0},1400);
+  } else if(e.key==='Enter'&&wedge.length>=6){
+   const code=wedge;wedge='';wedgeFast=true;lastWedgeKey=0;clearTimeout(wedgeTimer);
+   if(e.target&&e.target.matches('input,textarea')&&e.target.id!=='mmBarcodeInput'){const v=e.target.value||'';if(v.endsWith(code))e.target.value=v.slice(0,-code.length)}
+   e.preventDefault();e.stopImmediatePropagation();mmBarcodeAdd(code);
+  }
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.id==='mmBarcodeInput'){e.preventDefault();mmBarcodeAdd()} });
+ window.mmRenderExtra=function(){
+  if(!$('mmCustomers'))return;
+  let now=new Date(),month=now.toISOString().slice(0,7),ms=db.sales.filter(s=>day(s.date).startsWith(month));$('mmMonthSales').textContent=fmt(ms.reduce((a,s)=>a+s.total,0));
+  $('mmSku').textContent=db.products.length;$('mmUnits').textContent=db.products.reduce((a,p)=>a+(+p.stock||0),0);$('mmCostValue').textContent=fmt(db.products.reduce((a,p)=>a+(+p.stock||0)*(+p.cost||0),0));
+  let revenue=db.sales.reduce((a,s)=>a+s.items.reduce((z,i)=>{let p=db.products.find(p=>p.id===i.id);return z+(i.price-(p?.cost||0))*i.qty},0),0);$('mmProfit').textContent=fmt(revenue-db.expenses.reduce((a,x)=>a+x.amount,0));
+  let due=db.debtors.filter(d=>d.dueDate&&d.dueDate<=today()&&d.total>d.paid);$('mmDueList').innerHTML=due.map(d=>`<div class="mm-row" style="justify-content:space-between;padding:9px;border-bottom:1px solid #eef2f7"><span><b>${esc(d.name)}</b> · ${esc(d.phone||'raqam yo‘q')} · ${fmt(d.total-d.paid)}</span><button class="mm-action" onclick="mmSms('${d.id}')">SMS eslatma</button></div>`).join('')||'<div class="empty">Bugun muddati kelgan qarzlar yo‘q</div>';
+  $('mmRefundTable').innerHTML=(db.refunds||[]).slice().reverse().map(r=>`<tr><td>${dateTime(r.date)}</td><td>${esc(r.saleId)}</td><td>${esc(r.name)} × ${r.qty}</td><td>${fmt(r.amount)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Vozvratlar yo‘q</td></tr>';
+  let inp=$('mmManagerPhone');if(inp&&document.activeElement!==inp)inp.value=db.settings.managerPhone||'';
+  mmRenderCustomers();
+ };
+ window.mmRenderCustomers=function(){if(!$('mmCustomers'))return;let q=($('mmCustomerSearch')?.value||'').toLowerCase(),map={};db.sales.forEach(s=>{if(s.customer){let k=s.customer.toLowerCase();map[k]??={name:s.customer,phone:s.phone||'',count:0,total:0};map[k].count++;map[k].total+=s.total;map[k].phone=map[k].phone||s.phone||''}});db.debtors.forEach(d=>{let k=d.name.toLowerCase();map[k]??={name:d.name,phone:d.phone||'',count:0,total:0};map[k].phone=map[k].phone||d.phone||''});(db.customers||[]).forEach(c=>{let k=c.name.toLowerCase();map[k]??={name:c.name,phone:c.phone||'',count:0,total:0};map[k].phone=map[k].phone||c.phone||''});let arr=Object.values(map).filter(x=>(x.name+' '+x.phone).toLowerCase().includes(q));$('mmCustomers').innerHTML=arr.map(c=>`<tr><td class="td-main">${esc(c.name)}</td><td>${esc(c.phone||'—')}</td><td>${c.count}</td><td>${fmt(c.total)}</td><td><button class="mm-action" onclick="mmSmsTo('${esc(c.phone)}','${esc(c.name)}')">SMS</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Mijozlar hali yo‘q</td></tr>'};
+ window.mmAddCustomer=function(){openModal('Mijoz qo‘shish',`<div class="form-grid"><div class="field"><label>Ism</label><input id="mmNewName"></div><div class="field"><label>Telefon</label><input id="mmNewPhone"></div></div>`,`<button class="btn" onclick="closeModal()">Bekor</button><button class="btn primary" onclick="mmSaveCustomer()">Saqlash</button>`)}
+ window.mmSaveCustomer=function(){let n=$('mmNewName').value.trim(),ph=$('mmNewPhone').value.trim();if(!n)return toast('Ism kiriting');db.customers??=[];db.customers.push({name:n,phone:ph});save();closeModal();toast('Mijoz saqlandi');};
+ window.mmSmsTo=function(phone,name){if(!phone)return toast('Telefon raqami mavjud emas');location.href='sms:'+phone+'?body='+encodeURIComponent('Assalomu alaykum, '+name+'. Moda-Mira do‘konidan xabar.');};
+ window.mmSms=function(id){let d=db.debtors.find(x=>x.id===id);if(!d?.phone)return toast('Telefon raqami mavjud emas');location.href='sms:'+d.phone+'?body='+encodeURIComponent('Assalomu alaykum, '+d.name+'. Moda-Mira do‘konidagi qarzingizni qaytarish muddati keldi. Qoldiq: '+(d.total-d.paid)+' so‘m.');};
+ // Add due date to new debtor form and retain it.
+ const origOpenDebtor=window.openDebtorModal;
+ window.openDebtorModal=function(){openModal('Qarzdor qo‘shish',`<div class="form-grid"><div class="field full"><label>F.I.Sh.</label><input id="debName" placeholder="Mijoz ismi"></div><div class="field"><label>Telefon</label><input id="debPhone" placeholder="+998"></div><div class="field"><label>Qaytarish kuni</label><input id="mmDueDate" type="date"></div><div class="field"><label>Valyuta</label><select id="debCurrency"><option value="UZS">UZS — so‘m</option><option value="USD">USD — dollar</option></select></div><div class="field"><label>Boshlang‘ich qarz</label><input id="debAmount" type="number" min="0" value="0"></div><div class="field full"><label>Izoh</label><input id="debNote"></div></div>`,`<button class="btn" onclick="closeModal()">Bekor</button><button class="btn primary" onclick="mmSaveDebtor()">Saqlash</button>`)}
+ window.mmSaveDebtor=function(){let name=$('debName').value.trim(),amount=+$('debAmount').value||0;if(!name)return toast('Ism kiriting');db.debtors.push({id:uid(),name,phone:$('debPhone').value,currency:$('debCurrency').value,total:amount,paid:0,dueDate:$('mmDueDate').value,history:amount?[{date:new Date().toISOString(),type:'Boshlang‘ich qarz',amount,note:$('debNote').value}]:[]});save();closeModal();renderAll();toast('Qarzdor va qaytarish kuni saqlandi')};
+ // Discount is percentage of subtotal.
+ const oldCartTotal=window.cartTotal;window.cartTotal=function(){let sub=cart.reduce((a,x)=>a+x.qty*(db.products.find(p=>p.id===x.id)?.price||0),0),pct=Math.min(100,Math.max(0,+$('discountInput')?.value||0)),disc=sub*pct/100;return {sub,disc,total:Math.max(0,sub-disc)}};
+ function updateDiscountLabel(){let l=document.querySelector('#page-sales .field label');if(l&&l.textContent.includes('Chegirma'))l.textContent='Chegirma (%) · foizda';}
+ // Product margin/price calculator and barcode field.
+ const originalProductModal=window.openProductModal;
+ window.openProductModal=function(p=null){originalProductModal(p);let code=$('fCode');if(code){code.insertAdjacentHTML('afterend','<button type="button" class="mm-action" style="margin-top:6px" onclick="mmStartScan(&quot;product&quot;)"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Kameradan shtrix-kod</button>');}
+ let price=$('fPrice'),cost=$('fCost');if(price&&cost){price.insertAdjacentHTML('afterend','<small id="mmMargin" style="color:#2584d9">Ustama: 0%</small>');cost.insertAdjacentHTML('afterend','<div class="field"><label>Kelish narxiga ustama (%)</label><input id="mmMarkup" type="number" min="0" value="0" oninput="mmCalcPrice()"></div>');price.addEventListener('input',mmCalcMargin);cost.addEventListener('input',mmCalcMargin);}}
+ window.mmCalcMargin=function(){let c=+$('fCost').value||0,p=+$('fPrice').value||0;$('mmMargin').textContent='Ustama: '+(c?((p-c)/c*100).toFixed(1):0)+'%';if($('mmMarkup')&&c)$('mmMarkup').value=((p-c)/c*100).toFixed(1)};
+ window.mmCalcPrice=function(){let c=+$('fCost').value||0,m=+$('mmMarkup').value||0;$('fPrice').value=Math.round(c*(1+m/100));mmCalcMargin()};
+ // Sales history action and refund buttons.
+ const oldRenderReports=window.renderReports;
+ window.renderReports=function(){oldRenderReports();let tb=$('salesHistory');if(tb)tb.innerHTML=db.sales.slice().reverse().map(s=>`<tr><td class="td-main">${s.id}</td><td>${dateTime(s.date)}</td><td>${esc(s.customer||'—')}</td><td>${s.items.map(i=>esc(i.name)+' ×'+i.qty).join(', ')}</td><td><span class="tag">${s.payment}</span></td><td class="td-main">${fmt(s.total)}</td><td><button class="mm-action" onclick="mmRefund('${s.id}')">Vozvrat</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Savdolar mavjud emas</td></tr>';let h=$('page-reports').querySelector('thead tr');if(h&&!h.innerHTML.includes('Amal'))h.insertAdjacentHTML('beforeend','<th>Amal</th>')};
+ window.mmRefund=function(id){let s=db.sales.find(x=>x.id===id);if(!s)return;openModal('Sotuvdan qaytarish',`<p style="font-size:12px">Chek: <b>${id}</b></p><div class="form-grid"><div class="field full"><label>Qaytariladigan mahsulot</label><select id="mmRefundItem">${s.items.map((i,n)=>`<option value="${n}">${esc(i.name)} · ${i.qty} dona</option>`).join('')}</select></div><div class="field"><label>Miqdor</label><input id="mmRefundQty" type="number" min="1" value="1"></div><div class="field"><label>Sabab</label><input id="mmRefundReason" placeholder="O‘lcham mos kelmadi"></div></div>`,`<button class="btn" onclick="closeModal()">Bekor</button><button class="btn primary" onclick="mmSaveRefund('${id}')">Qaytarishni tasdiqlash</button>`)}
+ window.mmSaveRefund=function(id){let s=db.sales.find(x=>x.id===id),ix=+$('mmRefundItem').value,i=s?.items[ix],q=+$('mmRefundQty').value;if(!i||q<1||q>i.qty)return toast('Miqdorni tekshiring');let amount=i.price*q;i.qty-=q;let p=db.products.find(x=>x.id===i.id);if(p)p.stock+=q;db.refunds??=[];db.refunds.push({date:new Date().toISOString(),saleId:id,name:i.name,qty:q,amount,reason:$('mmRefundReason').value});s.total=Math.max(0,s.total-amount);s.refunded=(s.refunded||0)+amount;db.cashOps.push({date:new Date().toISOString(),type:'Chiqim',note:'Vozvrat '+id,channel:s.payment==='Nasiya'?'Naqd':s.payment,amount});save();closeModal();renderAll();toast('Vozvrat qayd etildi')};
+ // Reports date range, Excel workbook if SheetJS CDN available.
+ window.mmRangeReport=function(){let a=$('mmFrom').value,b=$('mmTo').value;if(!a||!b||a>b)return toast('Sana oralig‘ini to‘g‘ri tanlang');let arr=db.sales.filter(s=>day(s.date)>=a&&day(s.date)<=b),total=arr.reduce((z,s)=>z+s.total,0);$('mmRangeResult').innerHTML=`<b>${a} — ${b}</b><br>Cheklar: ${arr.length} · Jami savdo: <b>${fmt(total)}</b><br>`+['Naqd','Uzcard','Humo','Click','Nasiya'].map(k=>k+': '+fmt(arr.filter(s=>s.payment===k).reduce((z,s)=>z+s.total,0))).join(' · ')};
+ window.mmExportExcel=function(){if(!window.XLSX){let sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=mmExportExcel;document.head.appendChild(sc);return toast('Excel moduli yuklanmoqda, qayta bosing')}let rows=[['Chek','Sana','Mijoz','To‘lov','Jami'],...db.sales.map(s=>[s.id,dateTime(s.date),s.customer,s.payment,s.total])],ws=XLSX.utils.aoa_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Savdolar');XLSX.writeFile(wb,'Moda-Mira-hisobot.xlsx')};
+ // Settings persist manager number.
+ const oldSaveSettings=window.saveSettings;window.saveSettings=function(){oldSaveSettings();db.settings.managerPhone=$('mmManagerPhone')?.value||db.settings.managerPhone||'';save()};
+ // Close shift: include channel totals, prepare SMS and Excel export after confirmation.
+ const oldToggleShift=window.toggleShift;window.toggleShift=function(){if(!db.shift.open){oldToggleShift();return}let ss=shiftSales(),channels=['Naqd','Uzcard','Humo','Click','Nasiya'],lines=channels.map(k=>k+': '+fmt(ss.filter(s=>s.payment===k).reduce((z,s)=>z+s.total,0)));let msg='Moda-Mira smena №'+db.shift.number+' yopildi. Jami: '+fmt(ss.reduce((z,s)=>z+s.total,0))+'. Cheklar: '+ss.length+'. '+lines.join('. ');let phone=db.settings.managerPhone||$('mmManagerPhone')?.value||'';if(!confirm('Smenani yopib, Excel hisobotini yuklab, rahbar uchun SMS tayyorlaysizmi?'))return;oldToggleShift();mmExportExcel();if(phone)location.href='sms:'+phone+'?body='+encodeURIComponent(msg);else alert('Rahbar telefon raqamini Sozlamalarda kiriting. SMS matni: '+msg)};
+ ensure();updateDiscountLabel();
+ // Replace discount label whenever cart updates.
+ const rc=window.renderCart;window.renderCart=function(){rc();updateDiscountLabel();};
+ // Save product code as barcode and support duplicate check in existing save routine.
+ const sp=window.saveProduct;window.saveProduct=function(id){let c=$('fCode').value.trim();if(c&&db.products.some(x=>x.code===c&&x.id!==id))return toast('Bu shtrix-kod boshqa mahsulotga biriktirilgan');sp(id)};
+ // Extend report headers once.
+ document.addEventListener('DOMContentLoaded',ensure);
+ setTimeout(()=>{try{mmRenderExtra();updateDiscountLabel()}catch(e){}},100);
+})();
+
+
+/* Moda-Mira: stable cart viewport + first-run account gate */
+(function(){
+ const css=document.createElement('style');css.textContent=`
+ .cart-panel{height:min( calc(100vh - 118px), 790px);max-height:calc(100vh - 118px);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+ .cart-head,.cart-summary{flex:none}.cart-items{flex:1 1 auto;min-height:90px;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+ @media(max-width:900px){.cart-panel{height: min(72vh,650px);max-height:72vh}.cart-items{min-height:100px}}
+ @media(max-width:900px){
+  /* Telefonda savat mahsulotlar ro‘yxatidan oldin turadi va ekranda yopishib qoladi. */
+  .products-layout{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .products-layout>.cart-panel{order:-1;position:sticky;top:68px;z-index:12;width:100%;height:min(54vh,480px);max-height:calc(100dvh - 145px)}
+  .products-layout>.cart-panel .cart-items{flex:1 1 auto;min-height:65px;max-height:none;overflow-y:auto}
+  .products-layout>.cart-panel .cart-summary{flex:none;max-height:58%;overflow-y:auto}
+}
+@media(max-width:560px){
+  .products-layout>.cart-panel{top:64px;height:min(56vh,460px);max-height:calc(100dvh - 138px)}
+  .products-layout>.cart-panel .cart-summary{padding:10px 12px}
+  .products-layout>.cart-panel .payment-title{margin:9px 0 7px}
+  .products-layout>.cart-panel .checkout{margin-top:8px;padding:11px}
+}
+ #mmAuthGate{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#eaf4ff,#f7faff);display:grid;place-items:center;padding:18px}
+ #mmAuthGate .auth-card{width:min(430px,100%);background:#fff;border:1px solid #e4edf8;border-radius:24px;padding:28px;box-shadow:0 25px 80px #245b9925;text-align:center}
+ #mmAuthGate .auth-logo{width:68px;height:68px;border-radius:22px;background:linear-gradient(145deg,#69b6ff,#2877e9);display:grid;place-items:center;color:white;font:900 25px Manrope;margin:0 auto 15px}
+ #mmAuthGate input{width:100%;padding:13px 14px;border:1px solid #e2eaf4;border-radius:12px;margin:7px 0;outline:none}
+ #mmAuthGate .auth-btn{width:100%;padding:14px;border-radius:12px;background:linear-gradient(120deg,#4c9df6,#2877e7);color:#fff;font-weight:900;margin-top:12px}
+ #mmAuthGate .auth-avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;margin:0 auto 10px;background:#eef5fc;display:none}
+ `;document.head.appendChild(css);
+ const key='modaMiraAccount_v1';let account=null;try{account=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+ const gate=document.createElement('div');gate.id='mmAuthGate';document.body.appendChild(gate);
+ function draw(){let has=!!(account&&account.username&&account.password);gate.innerHTML=`<div class="auth-card"><div class="auth-logo">MM</div><h2 style="font:800 22px Manrope;margin:0 0 6px">Moda-Mira</h2><p style="color:#91a0b3;font-size:12px;margin:0 0 18px">${has?'Hisobingizga kiring':'Dasturdan foydalanish uchun ro‘yxatdan o‘ting'}</p><img id="mmAuthAvatar" class="auth-avatar" src="${has?(account.avatar||''):''}" style="${has&&account.avatar?'display:block':'display:none'}"><div id="mmAuthFields">${has?'':`<input id="mmAuthName" placeholder="Login yarating" autocomplete="username"><input id="mmAuthPass" type="password" placeholder="Parol yarating" autocomplete="new-password"><label style="display:block;text-align:left;font-size:11px;color:#8190a5;margin-top:8px">Profil rasmi (ixtiyoriy)</label><input id="mmAuthPhoto" type="file" accept="image/*">`}<input id="mmAuthLogin" placeholder="Login" autocomplete="username" value="${has?account.username:''}" ${has?'':'style="display:none"'}><input id="mmAuthPassword" type="password" placeholder="Parol" autocomplete="current-password"></div><button class="auth-btn" id="mmAuthSubmit">${has?'Kirish':'Ro‘yxatdan o‘tish'}</button><div id="mmAuthError" style="color:#d95662;font-size:11px;margin-top:10px"></div><p style="font-size:10px;color:#a2afbf;margin:16px 0 0">Hisob ma’lumotlari ushbu brauzerda saqlanadi.</p></div>`;
+ if(!has){let photo='';gate.querySelector('#mmAuthPhoto').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>photo=r.result;r.readAsDataURL(f)};
+ gate.querySelector('#mmAuthSubmit').onclick=()=>{let username=gate.querySelector('#mmAuthName').value.trim(),password=gate.querySelector('#mmAuthPass').value;if(username.length<3||password.length<4){gate.querySelector('#mmAuthError').textContent='Login kamida 3, parol kamida 4 belgidan iborat bo‘lsin.';return}account={username,password,avatar:photo};localStorage.setItem(key,JSON.stringify(account));draw()};
+ }else{gate.querySelector('#mmAuthSubmit').onclick=()=>{let u=gate.querySelector('#mmAuthLogin').value.trim(),p=gate.querySelector('#mmAuthPassword').value;if(u===account.username&&p===account.password){gate.remove();document.body.dataset.mmAuthenticated='1'}else gate.querySelector('#mmAuthError').textContent='Login yoki parol noto‘g‘ri.'};gate.querySelector('#mmAuthPassword').addEventListener('keydown',e=>{if(e.key==='Enter')gate.querySelector('#mmAuthSubmit').click()})}
+ }
+ draw();
+})();
+
+</script>
+<script>
+/* Moda-Mira: mobil/POS moslashuvi, smena dashboardi va kassa vozvrati */
+(function(){
+  const $mm=id=>document.getElementById(id);
+  const oldDashboard=window.renderDashboard;
+  window.renderDashboard=function(){
+    oldDashboard();
+    if(!db.shift.open){
+      ['dSales','dCash','dCard','dCredit'].forEach(id=>{if($mm(id))$mm(id).textContent=money(0)});
+      if($mm('dOrders'))$mm('dOrders').textContent='0 ta chek';
+      if($mm('payBreakdown'))$mm('payBreakdown').innerHTML=['Naqd','Uzcard','Humo','Click','Nasiya'].map(p=>`<div class="pay-row"><div class="pay-symbol">${p.slice(0,1)}</div><div><div class="pay-name">${p}</div><div class="pay-track"><i style="width:0%"></i></div></div><div class="pay-amount">${money(0)}</div></div>`).join('');
+      if($mm('recentSales'))$mm('recentSales').innerHTML='<tr><td colspan="5" class="empty">Smena yopilgan. Yangi smena ochilgach savdolar shu yerda ko‘rinadi.</td></tr>';
+      if(typeof drawChart==='function')drawChart([]);
+    }
+  };
+
+  // Return panel inside Cash section, independent of Reports page.
+  const oldCash=window.renderCash;
+  window.renderCash=function(){
+    oldCash();
+    const body=$mm('mmCashReturns'); if(!body)return;
+    const rows=db.sales.slice().reverse().filter(s=>(s.items||[]).some(i=>(+i.qty||0)>0));
+    body.innerHTML=rows.map(s=>{
+      const names=(s.items||[]).filter(i=>(+i.qty||0)>0).map(i=>`${esc(i.name)} ×${i.qty}`).join(', ');
+      return `<tr><td>${dateTime(s.date)}</td><td class="td-main">${esc(s.id)}</td><td>${esc(s.customer||'—')}</td><td>${names}</td><td class="td-main">${money(s.total)}</td><td><button class="mm-action" onclick="mmRefund('${s.id}')">Qaytarish</button></td></tr>`;
+    }).join('')||'<tr><td colspan="6" class="empty">Qaytarish mumkin bo‘lgan savdo yo‘q</td></tr>';
+  };
+
+  // Show only quantities still eligible for return; retain original item indexes.
+  window.mmRefund=function(id){
+    const s=db.sales.find(x=>x.id===id); if(!s)return;
+    const available=(s.items||[]).map((item,index)=>({item,index})).filter(x=>(+x.item.qty||0)>0);
+    if(!available.length)return toast('Bu chekdagi mahsulotlar to‘liq qaytarilgan');
+    openModal('Sotuvdan qaytarish',`<p style="font-size:12px">Chek: <b>${esc(id)}</b></p><div class="form-grid"><div class="field full"><label>Qaytariladigan mahsulot</label><select id="mmRefundItem">${available.map(x=>`<option value="${x.index}">${esc(x.item.name)} · ${x.item.qty} dona</option>`).join('')}</select></div><div class="field"><label>Miqdor</label><input id="mmRefundQty" type="number" min="1" max="${available[0].item.qty}" value="1"></div><div class="field"><label>Sabab</label><input id="mmRefundReason" placeholder="O‘lcham mos kelmadi"></div></div>`,`<button class="btn" onclick="closeModal()">Bekor</button><button class="btn primary" onclick="mmSaveRefund('${id}')">Qaytarishni tasdiqlash</button>`);
+    const sel=$mm('mmRefundItem'),qty=$mm('mmRefundQty');
+    sel.onchange=()=>{const item=s.items[+sel.value];qty.max=item.qty;qty.value=1};
+  };
+
+  // Re-implement confirmation so refunded value reduces the sale and cash balance,
+  // while the returned quantity is restored to stock exactly once.
+  window.mmSaveRefund=function(id){
+    const sale=db.sales.find(x=>x.id===id), index=+$mm('mmRefundItem')?.value;
+    const item=sale?.items?.[index], qty=+$mm('mmRefundQty')?.value;
+    if(!sale||!item||!Number.isInteger(qty)||qty<1||qty>item.qty)return toast('Qaytariladigan miqdorni tekshiring');
+    const subtotal=+sale.subtotal||((sale.items||[]).reduce((z,x)=>z+(+x.price||0)*(+x.qty||0),0)), discount=Math.max(0,+sale.discount||0), amount=Math.round(item.price*qty*(subtotal?Math.max(0,1-discount/subtotal):1)), now=new Date().toISOString();
+    item.qty-=qty;
+    const product=db.products.find(x=>x.id===item.id); if(product)product.stock=(+product.stock||0)+qty;
+    sale.total=Math.max(0,(+sale.total||0)-amount); sale.refunded=(+sale.refunded||0)+amount;
+    db.refunds??=[]; db.refunds.push({date:now,saleId:id,name:item.name,qty,amount,reason:$mm('mmRefundReason')?.value||''});
+    db.cashOps.push({date:now,type:'Chiqim',note:'Vozvrat '+id+' · '+item.name,channel:sale.payment==='Nasiya'?'Naqd':sale.payment,amount});
+    save();closeModal();renderAll();toast('Mahsulot omborga qaytarildi, savdo summasidan ayrildi');
+  };
+})();
+</script>
+<style>
+/* Touchscreen monoblok */
+@media (min-width:761px) and (pointer:coarse){
+  button,.btn,.mm-action,.nav-btn,.pay-choice{min-height:50px;}
+  .nav-btn{padding:13px 16px;font-size:13px;}
+  .table-wrap th,.table-wrap td{padding:13px 12px;}
+  .products-layout{gap:20px;}
+  .cart-panel{max-height:calc(100dvh - 112px);display:flex;flex-direction:column;}
+  .cart-items{min-height:100px;overflow:auto;}
+  .cart-summary{flex-shrink:0;}
+}
+/* Telefon */
+@media (max-width:760px){
+  .mm-cash-return .table-wrap{overflow-x:auto;}
+  .mm-cash-return table{min-width:690px;}
+  #page-cash .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+  #page-cash .stat{min-width:0;padding:12px;}
+  #page-cash .stat-value{font-size:clamp(15px,4vw,20px);overflow-wrap:anywhere;}
+  #page-cash .page-heading{align-items:flex-start;}
+  #page-cash .page-heading .btn{white-space:nowrap;padding:9px 10px;font-size:11px;}
+  .mm-action{min-height:42px;padding:9px 12px;white-space:nowrap;}
+}
+</style>
+</body>
+</html>
