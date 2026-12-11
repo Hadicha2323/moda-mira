@@ -183,6 +183,21 @@ button, input, select, textarea { min-height: 42px; }
  .main{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 }
 @media(max-width:390px){#page-sales .pos-product{min-height:108px;padding:9px}#page-sales .pos-product-name{font-size:12px}#page-sales .checkout{left:9px;right:9px;width:calc(100% - 18px)}}
+
+/* Hamburger navigation: no fixed bottom tabs on mobile */
+.mobile-nav{display:none!important}
+.mobile-menu-trigger{display:none;flex:0 0 42px;width:42px;height:42px;min-height:42px;align-items:center;justify-content:center;border:1px solid #e6edf5;border-radius:12px;background:#fff;color:#26384d;box-shadow:0 2px 8px rgba(20,40,65,.06);padding:9px}
+.mobile-menu-trigger svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:900px){
+ .mobile-menu-trigger{display:flex}
+ .topbar{display:flex!important;align-items:center!important;gap:11px!important;padding-left:12px!important;padding-right:13px!important}
+ .topbar .crumb{flex:1;min-width:0}
+ .mobile-drawer{z-index:150!important}
+ .mobile-menu-shade{z-index:149!important}
+ .main{padding-bottom:24px!important}
+ #page-sales .cart-panel{margin-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+ #page-sales .checkout{bottom:14px!important}
+}
 </style>
 </head>
 <body>
@@ -204,7 +219,7 @@ button, input, select, textarea { min-height: 42px; }
   </nav>
   <div class="sidebar-bottom"><div class="shift-mini"><div class="shift-mini-top"><span>Smena holati</span><span class="live-dot" id="sideDot"></span></div><p id="sideShiftText">Smena ochiq</p><button onclick="go('shifts')">Smenani boshqarish →</button></div></div>
 </aside>
-<header class="topbar"><div class="crumb" id="crumb">Dashboard<small>Do‘koningizning bugungi holati</small></div><div class="top-actions"><div class="date-pill" id="todayLabel"></div><div class="avatar">MM</div></div></header>
+<header class="topbar"><button type="button" class="mobile-menu-trigger" onclick="toggleMobileMenu()" aria-label="Bo‘limlarni ochish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb" id="crumb">Dashboard<small>Do‘koningizning bugungi holati</small></div><div class="top-actions"><div class="date-pill" id="todayLabel"></div><div class="avatar">MM</div></div></header>
 <main class="main">
 <section class="page active" id="page-dashboard">
   <div class="page-heading"><div><h1>Assalomu alaykum </h1><p>Moda-Mira do‘konining bugungi savdo ko‘rsatkichlari.</p></div><button class="btn primary" onclick="go('sales')">＋ Yangi savdo</button></div>
@@ -273,12 +288,7 @@ button, input, select, textarea { min-height: 42px; }
 </section>
 </main>
 </div>
-<nav class="mobile-nav" id="mobileNav">
-<button data-page="sales"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 12h12l3-8H6"/></svg>Savdo</button>
-<button data-page="products"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4zM4 7v10l8 4 8-4V7"/></svg>Tovar</button>
-<button data-page="cash"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="12" cy="12" r="3"/></svg>Kassa</button>
-<button type="button" onclick="toggleMobileMenu()"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menyu</button>
-</nav>
+
 <div class="mobile-menu-shade" id="mobileMenuShade" onclick="closeMobileMenu()"></div>
 <aside class="mobile-drawer" id="mobileDrawer" aria-label="Bo‘limlar menyusi">
 <div class="drawer-head"><div><b>Moda-Mira</b><small>Bo‘limlar</small></div><button onclick="closeMobileMenu()" aria-label="Yopish">×</button></div>
@@ -887,6 +897,51 @@ button,.btn,.nav-btn,.product-card,.pay-choice{touch-action:manipulation}
  .product-photo{height:116px}
 }
 @media(display-mode:standalone){html,body{background:#f4f6f8}.topbar{padding-top:env(safe-area-inset-top)}}
+
+/* Final responsive layout correction */
+.mobile-drawer,.mobile-menu-shade{display:none}
+.mobile-menu-trigger{display:none}
+.mobile-nav{display:none!important}
+@media (max-width: 760px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  .app{display:flex!important;flex-direction:column!important;width:100%;min-height:100dvh!important;min-height:100vh!important;padding:0!important;overflow-x:hidden}
+  .sidebar{display:none!important}
+  .topbar{display:flex!important;position:sticky!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:58px!important;min-height:58px!important;flex:0 0 58px!important;grid-column:auto!important;padding:0 12px!important;gap:10px!important;z-index:140!important;background:#fff!important}
+  .mobile-menu-trigger{display:flex!important;flex:0 0 40px!important;width:40px!important;height:40px!important;align-items:center!important;justify-content:center!important;border:1px solid #e6edf5!important;border-radius:11px!important;background:#f8fbff!important;color:#26384d!important}
+  .topbar .crumb{flex:1!important;min-width:0!important;font-size:15px!important}
+  .topbar .crumb small{font-size:10px!important}
+  .top-actions{flex:0 0 auto!important}
+  .main{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:1 0 auto!important;grid-column:auto!important;padding:14px 12px calc(22px + env(safe-area-inset-bottom))!important;margin:0!important;overflow:visible!important}
+  .page{width:100%!important;max-width:100%!important;min-width:0!important}
+  .page-heading{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+  .page-heading>div{min-width:0;flex:1 1 180px}
+  .page-heading .btn{flex:0 0 auto}
+  .mobile-menu-shade{display:block!important;position:fixed!important;inset:0!important;background:rgba(12,24,40,.42)!important;z-index:149!important;opacity:0!important;visibility:hidden!important;transition:opacity .2s,visibility .2s}
+  .mobile-menu-shade.open{opacity:1!important;visibility:visible!important}
+  .mobile-drawer{display:flex!important;position:fixed!important;top:0!important;bottom:0!important;left:0!important;width:min(84vw,320px)!important;height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important;padding:calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom))!important;background:#fff!important;z-index:150!important;overflow-y:auto!important;overscroll-behavior:contain!important;transform:translateX(-105%)!important;transition:transform .23s ease!important;box-shadow:12px 0 35px rgba(20,40,65,.16)!important}
+  .mobile-drawer.open{transform:translateX(0)!important}
+  .mobile-drawer .drawer-head{flex:0 0 auto!important}
+  .mobile-drawer>button{flex:0 0 auto!important;width:100%!important;min-height:48px!important;text-align:left!important;border-radius:11px!important}
+  .mobile-nav{display:none!important}
+  .products-layout{display:flex!important;flex-direction:column!important;gap:12px!important}
+  .products-layout>div{display:contents!important}
+  .products-layout .toolbar{order:0!important;display:flex!important;flex-direction:column!important;width:100%!important}
+  .products-layout .toolbar>*{width:100%!important;max-width:100%!important}
+  .products-layout .product-grid{order:1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+  .products-layout>.cart-panel{order:2!important;width:100%!important;max-width:100%!important;position:static!important;top:auto!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:hidden!important}
+  #page-sales .cart-panel{margin-bottom:86px!important}
+  #page-sales .cart-items{max-height:22dvh!important;overflow-y:auto!important}
+  #page-sales .checkout{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:calc(100% - 24px)!important;min-height:54px!important;margin:0!important;z-index:145!important;border-radius:13px!important;box-shadow:0 5px 18px rgba(36,119,232,.24)!important}
+  #page-sales .cart-summary{padding-bottom:14px!important}
+  .table-wrap{max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  .modal-backdrop{z-index:180!important}
+}
+@media(max-width:380px){
+  .main{padding-left:9px!important;padding-right:9px!important}
+  .products-layout .product-grid{gap:6px!important}
+  .topbar{padding-left:9px!important;padding-right:9px!important}
+  #page-sales .checkout{left:9px!important;right:9px!important;width:calc(100% - 18px)!important}
+}
 </style>
 
 </body>
